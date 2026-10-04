@@ -3,7 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>THE NINTH</title>
+    <title>The Ninth — Space Jump, Wingsuit & Skiing Browser Game</title>
+    <meta name="description" content="Jump from space, descend through the atmosphere, fly into the Himalayas and ski to the finish. Play The Ninth free in your desktop browser." />
+    <link rel="canonical" href="https://koutian.is-a.dev/Ozaki-9th/" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#050912" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Ninth" />
+    <meta property="og:title" content="Would you jump from space and ski down the Himalayas?" />
+    <meta property="og:description" content="One uninterrupted descent. Step out of the spacecraft, fall through the atmosphere, fly into the mountains and ski to the finish. A free desktop browser game." />
+    <meta property="og:url" content="https://koutian.is-a.dev/Ozaki-9th/" />
+    <meta property="og:image" content="https://koutian.is-a.dev/Ozaki-9th/social-preview.jpg" />
+    <meta property="og:image:width" content="1672" />
+    <meta property="og:image:height" content="941" />
+    <meta property="og:image:alt" content="The Ninth key art: a suited skier overlooks Himalayan peaks beneath a glowing reentry trail." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Ninth — From Space to the Himalayas" />
+    <meta name="twitter:description" content="Jump from space. Fly into the mountains. Ski to the finish. Play free in your desktop browser." />
+    <meta name="twitter:image" content="https://koutian.is-a.dev/Ozaki-9th/social-preview.jpg" />
+    <meta name="twitter:image:alt" content="The Ninth key art: a suited skier overlooks Himalayan peaks beneath a glowing reentry trail." />
   </head>
   <body>
     <canvas id="scene"></canvas>
@@ -14,7 +32,15 @@
     <div id="hud"></div>
     <div id="caption"></div>
     <button id="jump" hidden><span>SPACE</span> Jump</button>
-    <div id="overlay"></div>
+    <div id="overlay">
+      <div class="start-screen">
+        <p class="eyebrow">143.2 KM ABOVE EARTH</p>
+        <h1>THE NINTH</h1>
+        <p class="tagline">Jump from space. Fly into the Himalayas. Ski to the finish.</p>
+        <p>Free browser game · Desktop and keyboard</p>
+        <noscript><p>Enable JavaScript to begin your descent.</p></noscript>
+      </div>
+    </div>
     <script type="module" src="/src/ninth/main.ts"></script>
   </body>
 </html>
