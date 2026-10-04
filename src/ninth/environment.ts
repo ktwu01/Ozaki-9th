@@ -24,6 +24,7 @@ import { createPlasma } from "./plasma";
 import { Landscape } from "./landscape";
 import { createSky } from "./sky";
 import { createCloudSea } from "./cloud-sea";
+import { Viewpoint } from "./viewpoint";
 import { createGear } from "./first-person-gear";
 import { sunDirection } from "./scenery";
 import type { State } from "./simulation";
@@ -38,6 +39,7 @@ export class Environment {
   readonly valley: TransformNode;
   readonly suit: TransformNode;
   readonly airlock: TransformNode;
+  readonly viewpoint: Viewpoint;
   private readiness?: Promise<void>;
   private landscape: Landscape;
   private cloudSea: ReturnType<typeof createCloudSea>;
@@ -88,6 +90,7 @@ export class Environment {
     this.skis = gear.skis;
     this.landscape = new Landscape(scene, this.valley);
     this.cloudSea = createCloudSea(scene, this.valley);
+    this.viewpoint = new Viewpoint(scene);
     for (const o of obstacles) {
       const m = MeshBuilder.CreateCylinder(
         "rock-face",
@@ -289,5 +292,45 @@ export class Environment {
       const travel = Math.min(3.5, Math.max(0, s.time - 1)) * 4;
       camera.position.z = -8 + travel;
     }
+    this.thirdPerson(s, camera, local, hot, lookX, lookY);
+  }
+
+  private thirdPerson(
+    s: State,
+    camera: FreeCamera,
+    local: boolean,
+    hot: number,
+    lookX: number,
+    lookY: number,
+  ) {
+    const flying = ["tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
+    const helmet = camera.position.clone(),
+      yaw = camera.rotation.y;
+    const outside = this.viewpoint.apply(camera, {
+      flying: flying && !(s.stage === "tumble" && s.time < 3.5),
+      scale: local ? 1 : 4000,
+      heat: hot,
+      smoke: s.stage === "wingsuit" || (s.stage === "cloud" && local),
+      lookX,
+      lookY,
+      floor: local ? (x, z) => this.landscape.heightAt(x, z) : undefined,
+    });
+    if (!outside) {
+      for (const name of ["WingLeft", "WingRight", "SkiLeft", "SkiRight"])
+        this.equipment.get(name)?.setEnabled(false);
+      return;
+    }
+    for (const m of [this.hands, this.wings, ...this.skis]) m.setEnabled(false);
+    this.plasma.update(s.elapsed, 0);
+    // The suit model stands in for the diver: prone in flight, upright on skis.
+    const prone = s.stage !== "ski";
+    this.suit.setEnabled(this.viewpoint.mode === "chase");
+    this.suit.position.copyFrom(helmet);
+    this.suit.position.y -= prone ? 0.2 : 0.8;
+    this.suit.rotation.set(prone ? Math.PI / 2 - 0.25 : 0, yaw, -s.roll * 0.6);
+    for (const name of ["WingLeft", "WingRight"])
+      this.equipment.get(name)?.setEnabled(s.stage === "wingsuit");
+    for (const name of ["SkiLeft", "SkiRight"])
+      this.equipment.get(name)?.setEnabled(s.stage === "ski");
   }
 }

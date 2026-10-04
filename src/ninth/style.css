@@ -64,6 +64,10 @@ p {
   line-height: 1.8;
   max-width: 560px;
 }
+#hud .view {
+  margin-top: 8px;
+  color: #8fb3c9;
+}
 #hud .guide {
   margin-top: 20px;
   color: #bdd8e9;

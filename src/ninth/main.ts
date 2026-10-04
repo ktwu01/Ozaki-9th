@@ -12,6 +12,7 @@ import { Environment } from "./environment";
 import { Run, velocity } from "./simulation";
 import "./style.css";
 import { NinthAudio } from "./audio";
+import { viewLabel } from "./viewpoint";
 const canvas = document.querySelector<HTMLCanvasElement>("#scene")!;
 const engine = new Engine(canvas, true);
 // Terrain reaches the horizon; reversed depth keeps near skis stable.
@@ -85,7 +86,7 @@ const hud = document.querySelector<HTMLDivElement>("#hud")!,
   overlay = document.querySelector<HTMLDivElement>("#overlay")!;
 
 function menu(settings = false) {
-  overlay.innerHTML = `<div><h1>THE NINTH</h1><p>W / S · Pitch down / pull up<br>A / D · Bank left / right<br>Space · Jump / steady / brake<br>Mouse · Look around · Esc · Pause</p><label><input id="shake" type="checkbox" ${lowShake ? "checked" : ""}> Low camera motion</label><label><input id="subs" type="checkbox" ${subtitles ? "checked" : ""}> Subtitles</label><label>Quality <select id="quality"><option value="standard">Standard</option><option value="low">Low</option></select></label><label>Volume <input id="volume" type="range" min="0" max="1" step=".05" value="${volume}"></label><button id="play">${started ? "Resume" : "▶"}</button>${started ? '<button id="restart">Restart</button>' : ""}</div>`;
+  overlay.innerHTML = `<div><h1>THE NINTH</h1><p>W / S · Pitch down / pull up<br>A / D · Bank left / right<br>Space · Jump / steady / brake<br>V · Change view (helmet, chase, far)<br>Mouse · Look around · Scroll · Zoom · Esc · Pause</p><label><input id="shake" type="checkbox" ${lowShake ? "checked" : ""}> Low camera motion</label><label><input id="subs" type="checkbox" ${subtitles ? "checked" : ""}> Subtitles</label><label>Quality <select id="quality"><option value="standard">Standard</option><option value="low">Low</option></select></label><label>Volume <input id="volume" type="range" min="0" max="1" step=".05" value="${volume}"></label><button id="play">${started ? "Resume" : "▶"}</button>${started ? '<button id="restart">Restart</button>' : ""}</div>`;
   if (!started && !settings)
     overlay.innerHTML = `<div class="start-screen"><p class="eyebrow">143.2 KM ABOVE EARTH</p><h1>THE NINTH</h1><p class="tagline">From orbit to the Himalayas.</p><button id="play">Begin descent</button><button id="settings" class="quiet">Settings</button></div>`;
   document
@@ -113,6 +114,7 @@ function menu(settings = false) {
   document.querySelector("#restart")?.addEventListener("click", () => {
     run.restart();
     sound.reset();
+    environment.viewpoint.reset();
     paused = false;
     keys.clear();
     overlay.innerHTML = "";
@@ -144,6 +146,8 @@ window.addEventListener("keydown", (e) => {
   }
   if (e.code === "Space" && started && !paused && run.state.stage === "airlock")
     jumpRequested = true;
+  if (e.code === "KeyV" && started && !paused && !e.repeat)
+    environment.viewpoint.cycle();
   keys.add(e.code);
 });
 window.addEventListener("keyup", (e) => keys.delete(e.code));
@@ -165,6 +169,14 @@ canvas.addEventListener("mousemove", (e) => {
     Math.min(0.2, ((e.clientY - rect.top) / rect.height - 0.5) * 0.4),
   );
 });
+canvas.addEventListener(
+  "wheel",
+  (e) => {
+    e.preventDefault();
+    environment.viewpoint.wheel(e.deltaY);
+  },
+  { passive: false },
+);
 window.addEventListener("resize", () => engine.resize());
 menu();
 engine.runRenderLoop(() => {
@@ -218,7 +230,12 @@ engine.runRenderLoop(() => {
                 ? "A / D · TURN    SPACE · SLOW DOWN"
                 : "";
   hud.style.display = started ? "" : "none";
-  hud.innerHTML = `ALTITUDE ${(s.altitude / 1000).toFixed(1)} KM<br>VELOCITY ${velocity(s)}<div class="guide">${guide}</div>`;
+  const canLook = ["tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
+  const view = environment.viewpoint.mode;
+  const viewHint = canLook
+    ? `<div class="view">V · VIEW: ${viewLabel[view]}${view === "helmet" ? "" : " · SCROLL · ZOOM"}</div>`
+    : "";
+  hud.innerHTML = `ALTITUDE ${(s.altitude / 1000).toFixed(1)} KM<br>VELOCITY ${velocity(s)}<div class="guide">${guide}</div>${viewHint}`;
   const cloudVeil = document.querySelector<HTMLElement>("#cloud-veil")!;
   const inCloud =
     s.stage === "cloud"
@@ -226,7 +243,9 @@ engine.runRenderLoop(() => {
       : s.stage === "wingsuit"
         ? Math.max(0, 0.18 - s.time * 0.04)
         : 0;
-  cloudVeil.style.opacity = String(Math.min(1, inCloud * 1.7));
+  // The veil is the view from inside the cloud; outside views only get haze.
+  const veil = environment.viewpoint.mode === "helmet" ? 1.7 : 0.5;
+  cloudVeil.style.opacity = String(Math.min(1, inCloud * veil));
   caption.textContent =
     s.stage === "airlock"
       ? "Space tourism was only the beginning."
