@@ -1,11 +1,39 @@
-# THE NINTH — Orbital Reentry
+# The Ninth — From Space to the Himalayas
 
-A descent from orbit through the atmosphere into the Himalayas, ending with wingsuit flight and skiing.
+Step out of a spacecraft, fall through the atmosphere, fly into the Himalayas and ski to the finish. The Ninth is a free 3D browser game built around one uninterrupted descent.
 
 [Play The Ninth](https://koutian.is-a.dev/Ozaki-9th/) on a desktop browser with a keyboard.
 
+![Actual gameplay: descending above the Himalayas](public/ninth/social-preview.png)
+
+## Your first descent
+
+Choose **Begin descent**, take a moment at the doorway, then press **Space** to jump. Flight assistance handles stabilization and the approach; you can steer and change your viewpoint along the way. A typical assisted run takes about four minutes.
+
+| Action | Control |
+| --- | --- |
+| Jump from the spacecraft | Space |
+| Steer during flight | A / D |
+| Adjust flight pitch | W / S |
+| Turn on skis | A / D |
+| Tuck for speed / slow down on skis | W / S |
+| Brake on skis | Space |
+| Change helmet, chase or distant view | V |
+| Look around / zoom | Mouse / scroll wheel |
+| Pause and settings | Esc |
+
+Settings include reduced camera motion, subtitles, volume and graphics quality. Use a desktop browser with hardware graphics acceleration; touch controls are not available.
+
+This is an early playable build. Rock collisions and the skier's placement in external views still need improvement. The descent is fictional and is not a real-world flight simulation or an official SpaceX product.
+
+## Development
+
+Use Node.js 22 or later. Run `npm ci`, then `npm run dev` and open `/ninth.html`. Run `npm test` for the simulation checks and `npm run build` for the production build.
+
 - [MVP plan](docs/the-ninth-mvp-plan.md)
 - [Visual references](docs/the-ninth-visual-references.md)
+- [Asset credits](docs/ninth-asset-credits.md)
+- [Search and sharing](docs/search-and-sharing.md)
 
 Downloaded reference images are kept locally in `output/the-ninth-research/`.
 
