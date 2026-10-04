@@ -22,23 +22,23 @@ Space tourism was only the beginning. Your journey continues through reentry, a 
 
 **Reentry from a distance.** A bright trail crosses Earth’s curved horizon.
 
-![Actual gameplay: a glowing meteor trail above Earth’s curved horizon](public/ninth/screenshots/meteor.png)
+![Actual gameplay: a glowing meteor trail above Earth’s curved horizon](docs/screenshots/meteor.png)
 
 **At the doorway — 143.2 km above Earth.** Take a breath before the jump.
 
-![The astronaut waits at the open spacecraft doorway above Earth](public/ninth/screenshots/airlock.png)
+![The astronaut waits at the open spacecraft doorway above Earth](docs/screenshots/airlock.png)
 
 **Leaving the spacecraft.** The hull falls behind as the descent begins.
 
-![The diver leaves the Starship-style spacecraft with Earth below](public/ninth/screenshots/departure.png)
+![The diver leaves the Starship-style spacecraft with Earth below](docs/screenshots/departure.png)
 
 **The Himalayan reveal.** Snow-covered peaks stretch into the distance.
 
-![First-person gameplay above the Himalayan mountain ranges](public/ninth/screenshots/himalayas.png)
+![First-person gameplay above the Himalayan mountain ranges](docs/screenshots/himalayas.png)
 
 **The final ski run.** Follow the flags between snow, rock and blue ice.
 
-![First-person skiing with orange-tipped skis and blue ice walls beside the run](public/ninth/screenshots/skiing.png)
+![First-person skiing with orange-tipped skis and blue ice walls beside the run](docs/screenshots/skiing.png)
 
 ## Your first descent
 
