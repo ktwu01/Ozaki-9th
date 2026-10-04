@@ -14,16 +14,19 @@ import "./style.css";
 import { NinthAudio } from "./audio";
 const canvas = document.querySelector<HTMLCanvasElement>("#scene")!;
 const engine = new Engine(canvas, true);
+// Terrain reaches the horizon; reversed depth keeps near skis stable.
+engine.useReverseDepthBuffer = true;
 const scene = new Scene(engine);
 scene.clearColor = new Color4(0.005, 0.009, 0.018, 1);
 const camera = new FreeCamera("helmet", new Vector3(0, 0, -8), scene);
 camera.minZ = 0.1;
-camera.maxZ = 40000;
+camera.maxZ = 90000;
 camera.fov = 1.15;
 new HemisphericLight("sky", new Vector3(0, 1, 0), scene).intensity = 0.65;
 const sun = new DirectionalLight("sun", new Vector3(-0.5, -0.8, 0.4), scene);
 sun.intensity = 1.3;
 const environment = new Environment(scene, camera);
+if (import.meta.env.DEV) Object.assign(window, { ninthScene: scene });
 const instrumentation = new SceneInstrumentation(scene);
 const frameSamples: {
   stage: string;
@@ -55,6 +58,17 @@ Object.defineProperty(window, "ninthTelemetry", {
     fps: engine.getFps(),
   }),
 });
+// Dev-only: ?at=wingsuit&t=8 skips ahead for visual iteration.
+function fastForward() {
+  const params = new URLSearchParams(location.search),
+    target = params.get("at"),
+    extra = Number(params.get("t") ?? 0);
+  if (!target) return;
+  const idle = { pitch: 0, bank: 0, brake: false };
+  for (let n = 0; n < 200000 && run.state.stage !== target; n++)
+    run.update({ ...idle, brake: run.state.stage === "airlock" }, 1 / 120);
+  for (let n = 0; n < extra * 120; n++) run.update(idle, 1 / 120);
+}
 let jumpRequested = false;
 const jump = document.querySelector<HTMLButtonElement>("#jump")!;
 jump.addEventListener("click", () => {
@@ -85,6 +99,7 @@ function menu(settings = false) {
       await Promise.all([environment.ready(), sound.unlock()]);
       started = true;
       paused = false;
+      if (import.meta.env.DEV) fastForward();
       keys.clear();
       overlay.innerHTML = "";
     } catch {
