@@ -148,3 +148,41 @@ test("complete route can be flown with control inputs", () => {
   for (const stage of ["tumble", "reentry", "skip", "cloud", "wingsuit", "ski"])
     assert.ok(visited.has(stage));
 });
+test("skiing carves on the slope: tuck is faster, braking slower", () => {
+  const ski = (input: { pitch: number; bank: number; brake: boolean }) => {
+    const s = {
+      ...fresh(),
+      stage: "ski" as const,
+      speed: 20,
+      z: 4100,
+      landingZ: 4100,
+    };
+    for (let n = 0; n < 120 * 20; n++) step(s, input, 1 / 120);
+    return s;
+  };
+  const free = ski(neutral),
+    tuck = ski({ ...neutral, pitch: -1 }),
+    brake = ski({ ...neutral, brake: true }),
+    carve = ski({ ...neutral, bank: -1 });
+  assert.ok(tuck.z > free.z && free.z > brake.z);
+  assert.ok(carve.x < free.x - 20, "A carves the skier to the left");
+  assert.ok(free.altitude < 4900 - 80, "the run descends a real slope");
+});
+test("a rock strike costs speed once and pushes the skier clear", async () => {
+  const { obstacles } = await import("../src/ninth/terrain");
+  const rock = obstacles.find((o) => o.height < 200)!;
+  const s = {
+    ...fresh(),
+    stage: "ski" as const,
+    speed: 20,
+    x: rock.x,
+    z: rock.z - rock.radius - 3,
+    landingZ: 4100,
+    heading: 0,
+  };
+  for (let n = 0; n < 30; n++)
+    step(s, { ...neutral, bank: rock.x > 0 ? 1 : -1 }, 1 / 120);
+  assert.ok(s.impact > 0);
+  assert.ok(Math.hypot(s.x - rock.x, s.z - rock.z) >= rock.radius);
+  assert.ok(s.speed > 8);
+});

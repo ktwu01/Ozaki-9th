@@ -1,19 +1,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { groundHeight, sweptObstacle, terrainGrid } from "../src/ninth/terrain";
+import {
+  groundHeight,
+  obstacles,
+  sweptObstacle,
+  terrainGrid,
+} from "../src/ninth/terrain";
 import { fresh, step } from "../src/ninth/simulation";
 test("thin obstacle intersects the full high-speed path", () => {
+  const rock = obstacles.find((o) => o.height < 200)!,
+    top = groundHeight(rock.x, rock.z) + rock.height;
   assert.equal(
     sweptObstacle(
-      { x: -38, z: 4500, altitude: 4820 },
-      { x: -38, z: 4650, altitude: 4820 },
+      { x: rock.x, z: rock.z - 80, altitude: top - 5 },
+      { x: rock.x, z: rock.z + 70, altitude: top - 5 },
     ),
     true,
   );
   assert.equal(
     sweptObstacle(
-      { x: 0, z: 4500, altitude: 6000 },
-      { x: 0, z: 4650, altitude: 6000 },
+      { x: rock.x, z: rock.z - 80, altitude: top + 1200 },
+      { x: rock.x, z: rock.z + 70, altitude: top + 1200 },
     ),
     false,
   );

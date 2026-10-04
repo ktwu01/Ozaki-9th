@@ -1,4 +1,5 @@
-import { groundHeight, sweptObstacle, obstacles } from "./terrain";
+import { groundHeight, sweptObstacle, obstacles, skiStart } from "./terrain";
+import { skiStep, skiEye } from "./ski-physics";
 export type Stage =
   | "black"
   | "airlock"
@@ -35,6 +36,8 @@ export interface State {
   skiTime: number;
   landingZ: number;
   sinkRate: number;
+  /** Rock-strike jolt, 1 at contact decaying to 0. */
+  impact: number;
   reason: string;
 }
 export const fresh = (): State => ({
@@ -57,6 +60,7 @@ export const fresh = (): State => ({
   skiTime: 0,
   landingZ: 0,
   sinkRate: 0,
+  impact: 0,
   reason: "",
 });
 export function enter(s: State, stage: Stage) {
@@ -90,14 +94,15 @@ export function step(s: State, i: Input, dt: number) {
     if (i.brake) enter(s, "tumble");
     return;
   }
+  if (s.stage === "ski") {
+    if (skiStep(s, i, dt)) enter(s, "ending");
+    return;
+  }
   const damping = i.brake ? 3 : 1.8;
   s.roll += (i.bank * 0.85 - s.roll * damping) * dt;
   s.pitch += (i.pitch * 0.65 - s.pitch * 0.5) * dt;
-  if (["wingsuit", "ski"].includes(s.stage)) {
-    const center =
-      s.stage === "ski"
-        ? Math.sin((s.z - 4100) * 0.008) * 22
-        : Math.sin(s.z * 0.001) * 20;
+  if (s.stage === "wingsuit") {
+    const center = Math.sin(s.z * 0.001) * 20;
     let desiredX = center + i.bank * 35;
     for (const rock of obstacles)
       if (
@@ -147,8 +152,11 @@ export function step(s: State, i: Input, dt: number) {
     return;
   }
   if (s.stage === "cloud") {
+    // Fast through the stratosphere to 15 km, then a long, slow approach so
+    // the peaks have time to rise out of the cloud sea.
+    const [floor, until] = s.time < 12 ? [15000, 12] : [6100, 30];
     s.altitude -=
-      Math.max(0, (s.altitude - 6100) / Math.max(dt, 30 - s.time + dt)) * dt;
+      Math.max(0, (s.altitude - floor) / Math.max(dt, until - s.time + dt)) * dt;
     s.speed = Math.max(60, s.speed - 90 * dt);
     s.heat = Math.max(0, s.heat - 0.06 * dt);
     if (s.time >= 30 && s.speed <= 67 && s.heat < 0.2) {
@@ -157,7 +165,7 @@ export function step(s: State, i: Input, dt: number) {
     return;
   }
   if (s.stage === "wingsuit") {
-    const remaining = Math.max(0, 4100 - s.z);
+    const remaining = Math.max(0, skiStart - s.z);
     const targetSpeed = remaining < 320 ? 20 : i.brake ? 43 : 60;
     s.speed += (targetSpeed - s.speed) * (1 - Math.exp(-dt * 1.7));
     const previous = { x: s.x, z: s.z, altitude: s.altitude };
@@ -165,8 +173,8 @@ export function step(s: State, i: Input, dt: number) {
     s.z += Math.max(0.8, Math.cos(s.heading - s.routeBearing)) * s.speed * dt;
     const flightHeight =
       groundHeight(s.x, s.z) +
-      2 +
-      1200 * Math.pow(Math.max(0, 1 - s.z / 4100), 1.12);
+      skiEye +
+      1200 * Math.pow(Math.max(0, 1 - s.z / skiStart), 1.12);
     s.sinkRate = Math.max(0, (s.altitude - flightHeight) / Math.max(dt, 0.001));
     s.altitude = Math.min(s.altitude, flightHeight);
     if (sweptObstacle(previous, s)) {
@@ -174,26 +182,13 @@ export function step(s: State, i: Input, dt: number) {
       s.speed = Math.max(20, s.speed * 0.85);
     }
     s.x = Math.max(-110, Math.min(110, s.x));
-    if (s.z >= 4100) {
-      s.altitude = groundHeight(s.x, s.z) + 2;
+    if (s.z >= skiStart) {
+      s.altitude = groundHeight(s.x, s.z) + skiEye;
       s.landingZ = s.z;
       s.roll *= 0.3;
       enter(s, "ski");
     }
     return;
-  }
-  if (s.stage === "ski") {
-    s.skiTime += dt;
-    const distance = s.z - s.landingZ;
-    const finishing = distance >= 900;
-    const targetSpeed = finishing ? 0 : i.brake ? 10 : 23;
-    s.speed +=
-      (targetSpeed - s.speed) * (1 - Math.exp(-dt * (finishing ? 1.4 : 0.8)));
-    s.x += Math.sin(s.heading - s.routeBearing) * s.speed * dt;
-    s.z += Math.cos(s.heading - s.routeBearing) * s.speed * dt;
-    s.x = Math.max(-100, Math.min(100, s.x));
-    s.altitude = groundHeight(s.x, s.z) + 2;
-    if (s.skiTime >= 40 && finishing && s.speed < 0.8) enter(s, "ending");
   }
 }
 export class Run {
