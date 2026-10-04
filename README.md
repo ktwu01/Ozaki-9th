@@ -42,7 +42,7 @@ Space tourism was only the beginning. Your journey continues through reentry, a 
 
 ## Your first descent
 
-Choose **Enter the airlock**, take a moment at the doorway, then press **Space** to jump. Journey mode includes flight assistance for stabilization and the approach; you can steer and change your viewpoint along the way. A typical assisted run takes about four minutes. Challenge mode is in development.
+Choose **Start** for a short, skippable introduction to Ozaki’s Eight. Then choose **Enter the airlock**, take a moment at the doorway, then press **Space** to jump. Journey mode includes flight assistance for stabilization and the approach; you can steer and change your viewpoint along the way. A typical assisted run takes about four minutes. Challenge mode is in development.
 
 | Action | Control |
 | --- | --- |

@@ -11,6 +11,7 @@ import {
 import { Environment } from "./environment";
 import { enter, Run, velocity } from "./simulation";
 import opening from "./opening.html?raw";
+import { Prologue } from "./prologue";
 import "./style.css";
 import "./opening.css";
 import { NinthAudio } from "./audio";
@@ -88,12 +89,15 @@ const hud = document.querySelector<HTMLDivElement>("#hud")!,
   caption = document.querySelector<HTMLDivElement>("#caption")!,
   overlay = document.querySelector<HTMLDivElement>("#overlay")!;
 
+let prologue: Prologue | undefined;
+
 function menu(settings = false) {
+  prologue = undefined;
   overlay.innerHTML = `<div><h1>THE NINTH</h1><p>W / S · Pitch down / pull up<br>A / D · Bank left / right<br>Space · Jump / steady / brake<br>V · Change view (helmet, chase, far)<br>Mouse · Look around · Scroll · Zoom · Esc · Pause</p><label><input id="shake" type="checkbox" ${lowShake ? "checked" : ""}> Low camera motion</label><label><input id="subs" type="checkbox" ${subtitles ? "checked" : ""}> Subtitles</label><label>Quality <select id="quality"><option value="standard">Standard</option><option value="low">Low</option></select></label><label>Volume <input id="volume" type="range" min="0" max="1" step=".05" value="${volume}"></label><button id="play">${started ? "Resume" : "▶"}</button>${started ? '<button id="restart">Restart</button>' : ""}</div>`;
   if (!started && !settings)
     overlay.innerHTML = opening;
   if (!started && settings) {
-    document.querySelector("#play")!.textContent = "Enter the airlock";
+    document.querySelector("#play")!.textContent = "Start";
     const back = document.createElement("button");
     back.textContent = "Back to title";
     back.addEventListener("click", () => menu());
@@ -102,27 +106,9 @@ function menu(settings = false) {
   document
     .querySelector("#settings")
     ?.addEventListener("click", () => menu(true));
-  document.querySelector("#play")!.addEventListener("click", async () => {
-    try {
-      const button = document.querySelector<HTMLButtonElement>("#play")!;
-      button.disabled = true;
-      button.textContent = "Loading…";
-      await Promise.all([environment.ready(), sound.unlock()]);
-      if (!started) enter(run.state, "airlock");
-      started = true;
-      paused = false;
-      if (import.meta.env.DEV) fastForward();
-      keys.clear();
-      jumpRequested = false;
-      overlay.innerHTML = "";
-      canvas.focus();
-    } catch {
-      overlay.innerHTML =
-        "<div><p>Could not load the flight.</p><button id=reload>Retry</button></div>";
-      document
-        .querySelector("#reload")!
-        .addEventListener("click", () => location.reload());
-    }
+  document.querySelector("#play")!.addEventListener("click", () => {
+    if (started) void startFlight();
+    else prologue = new Prologue(overlay, () => void startFlight(), () => menu());
   });
   document.querySelector("#restart")?.addEventListener("click", () => {
     run.restart();
@@ -148,6 +134,33 @@ function menu(settings = false) {
   document.querySelector<HTMLInputElement>("#volume")!.oninput = (e) =>
     (volume = Number((e.target as HTMLInputElement).value));
 }
+async function startFlight() {
+  try {
+    const button = document.querySelector<HTMLButtonElement>("#play")!;
+    button.disabled = true;
+    button.textContent = "Loading…";
+    overlay.querySelectorAll<HTMLButtonElement>("button").forEach((control) => {
+      control.disabled = true;
+    });
+    await Promise.all([environment.ready(), sound.unlock()]);
+    if (!started) enter(run.state, "airlock");
+    prologue = undefined;
+    started = true;
+    paused = false;
+    if (import.meta.env.DEV) fastForward();
+    keys.clear();
+    jumpRequested = false;
+    overlay.innerHTML = "";
+    canvas.focus();
+  } catch {
+    overlay.innerHTML =
+      "<div><p>Could not load the flight.</p><button id=reload>Retry</button></div>";
+    document
+      .querySelector("#reload")!
+      .addEventListener("click", () => location.reload());
+  }
+}
+
 window.addEventListener("keydown", (e) => {
   if (started && !paused && ["Space", "ArrowUp", "ArrowDown"].includes(e.code))
     e.preventDefault();
@@ -195,6 +208,7 @@ window.addEventListener("resize", () => engine.resize());
 menu();
 engine.runRenderLoop(() => {
   const dt = Math.min(engine.getDeltaTime() / 1000, 0.1);
+  if (!started) prologue?.update(dt);
   if (started && !paused)
     run.update(
       {
