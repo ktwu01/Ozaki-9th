@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --config vite.ninth.config.ts",
     "dev:ninth": "vite --config vite.ninth.config.ts",
-    "build": "tsc --noEmit && vite build --config vite.ninth.config.ts",
+    "build": "tsc --noEmit && vite build --config vite.ninth.config.ts && node scripts/prepare-site.mjs",
     "build:ninth": "npm run build",
     "test": "tsx --test tests/*.test.ts",
     "check:ninth": "node scripts/check-ninth.mjs"
