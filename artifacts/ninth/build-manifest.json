@@ -1,0 +1,251 @@
+{
+  "totalBytes": 19725152,
+  "buildHash": "12f0d6e23b402f3d98f7aced92d4aec2934fb257bb31b6a490b1a761931cae51",
+  "files": [
+    {
+      "path": "assets.json",
+      "bytes": 4828,
+      "sha256": "d2ad1284026fe254ca9adb18e87bfc0bfb3d03e8faab5eef444c0cf7b9805ed2"
+    },
+    {
+      "path": "assets/basisTextureLoader-D_IosQKH.js",
+      "bytes": 1185,
+      "sha256": "3e6a7685a44e7c8f9a69f728dcdf10cc44d7745a0ac5a09ec0608ce39866e00c"
+    },
+    {
+      "path": "assets/ddsTextureLoader-CcVKt3ih.js",
+      "bytes": 1223,
+      "sha256": "2b81c02b049c289c427dda22ac1390a33b07dbe7fe6310bf3cb250f9f0b3b895"
+    },
+    {
+      "path": "assets/envTextureLoader-BzH14XtN.js",
+      "bytes": 553,
+      "sha256": "6d4d38bcd3bdb791e83c9b350180dfdbb0f0ee7a68e91a8bb981723485f7454b"
+    },
+    {
+      "path": "assets/flowGraphCodeExecutionBlock-C9cVVYfh.js",
+      "bytes": 470,
+      "sha256": "757c33be2d5637de171c782a4973fce229b2b088850950d910903aa26604d607"
+    },
+    {
+      "path": "assets/flowGraphGLTFDataProvider-D-0fyhsa.js",
+      "bytes": 415,
+      "sha256": "52d5a635bf7da6d58cc981f41264274fc33a3529726a5b2dcae6ed1c9067b116"
+    },
+    {
+      "path": "assets/hdrTextureLoader-CV2v5If6.js",
+      "bytes": 534,
+      "sha256": "907a7603e72032ff093afc65ac86bcd3d17386b8854e6a52001bba0c7e3ba941"
+    },
+    {
+      "path": "assets/iesTextureLoader-BjfB2bxT.js",
+      "bytes": 2701,
+      "sha256": "a07dd18bb30cb4ea6ded627c9707e5c5694a310bb5985ae4a397e1ee1773eb40"
+    },
+    {
+      "path": "assets/ktxTextureLoader-DTarIlWI.js",
+      "bytes": 1373,
+      "sha256": "2ddfc0cbafdd5a081284ab57f75cea12c6bf2de20adc0aea9d3118f85802e1a1"
+    },
+    {
+      "path": "assets/mesh.vertexData.functions-ayNlGC5K.js",
+      "bytes": 960,
+      "sha256": "109b0c291f78ec6b98053b23c7a9ce01eb8bcee909a0964ce337a68a9b4bc61e"
+    },
+    {
+      "path": "assets/ninth-CdQF6-Ai.js",
+      "bytes": 6318801,
+      "sha256": "fa14b79082989d70806a308914d8230cbabf3111ad888d5fe05fd250758d8542"
+    },
+    {
+      "path": "assets/ninth-mWAtWrT_.css",
+      "bytes": 2383,
+      "sha256": "dc943b034d79c1132ed92ac8458362a2244938b7d2914eeb3a3e8b5d8e619b8a"
+    },
+    {
+      "path": "assets/oitFinalSimpleBlend.fragment-CNMmdB0F.js",
+      "bytes": 379,
+      "sha256": "a146ffd30e427296ef68b585191ba077091bc8751c11a74ad74da35e972027b7"
+    },
+    {
+      "path": "assets/oitFinalSimpleBlend.fragment-tZtSENGh.js",
+      "bytes": 451,
+      "sha256": "3a3a8a1f86c1deaea333857b4c3b1497160fb9d34b5b468dbd435b93df595e91"
+    },
+    {
+      "path": "assets/openpbrMaterialLoadingAdapter-DVBIjB1Q.js",
+      "bytes": 9200,
+      "sha256": "1c1421659a80f1c4ffb37d09401a70c61a964bcb74a35060c84b3f08899c8571"
+    },
+    {
+      "path": "assets/pbrMaterialLoadingAdapter-BADQfOJx.js",
+      "bytes": 11573,
+      "sha256": "ab0c21cf13c5af1b2e847ff9313f29d610d00a2a23c67ba57c84dc275df5fa7b"
+    },
+    {
+      "path": "assets/screenSpaceCurvature.fragment-CTK7ICOd.js",
+      "bytes": 1597,
+      "sha256": "6aa25135fc5df8e8da8cb02b079c651f2487d64462506d345da678314d5358a9"
+    },
+    {
+      "path": "assets/selection.fragment-DsmtxafP.js",
+      "bytes": 901,
+      "sha256": "fc2161760b072747fa671bd0f0ef515bf762772d3f341c29248e6ac39f00ed6d"
+    },
+    {
+      "path": "assets/selection.fragment-EPxBxs8A.js",
+      "bytes": 1112,
+      "sha256": "01d3416839c355459a2c2d65fed2f34a3cd2b6ae25eb643aa6c038764f37dd31"
+    },
+    {
+      "path": "assets/selection.vertex-DWOw3rUy.js",
+      "bytes": 2232,
+      "sha256": "3d413f03c63643266cfb988346648cc7e14b934c85a46511ec0747540084bdec"
+    },
+    {
+      "path": "assets/selection.vertex-j-l_3iiK.js",
+      "bytes": 1898,
+      "sha256": "253b53c241e5553ffbeb995303bf41e8f3464c59fccdf40dd0310da88f9ac780"
+    },
+    {
+      "path": "assets/selectionOutline.fragment-CVrUAtqd.js",
+      "bytes": 6093,
+      "sha256": "31503b3cb8d9b897fbe6a4343feeae6c9fc0c1412b8399738b76539ed33c5730"
+    },
+    {
+      "path": "assets/selectionOutline.fragment-DdfXucpP.js",
+      "bytes": 4818,
+      "sha256": "9457efd7377485cf4f71a85f0acb1b9e66f5c9adb68493e09ad506878633c090"
+    },
+    {
+      "path": "assets/tgaTextureLoader-CkUEXSJ6.js",
+      "bytes": 312,
+      "sha256": "109fd847b3ff85bca4084aaa2f2f7730f65035f18a89f7b2ff5844ead8230845"
+    },
+    {
+      "path": "assets/volumetricLightingBlendVolume.fragment-D-7u7c4u.js",
+      "bytes": 1013,
+      "sha256": "fbcd3977e93626ffaf24cb70c64c2b0a47a5e4fe16505338d2bae59ee3e151cc"
+    },
+    {
+      "path": "assets/volumetricLightingBlendVolume.fragment-NhK7293W.js",
+      "bytes": 814,
+      "sha256": "2a8ca363d99be02a0d82ff207bda0b8ac5f55842518fdf29fd5eed00b8d6a727"
+    },
+    {
+      "path": "assets/volumetricLightingRenderVolume.fragment-CC9zEmA6.js",
+      "bytes": 1743,
+      "sha256": "07420dab69f1eb04d68c69db31488634f7ea6454ab62839bcd80c44c8ee25714"
+    },
+    {
+      "path": "assets/volumetricLightingRenderVolume.fragment-CzGY1Grb.js",
+      "bytes": 1512,
+      "sha256": "ae69411f348d5429a3e392dfbaee61d53349a72de6c8b0fc99f32cecc491f8d0"
+    },
+    {
+      "path": "assets/volumetricLightingRenderVolume.vertex-Ctj-3cy7.js",
+      "bytes": 441,
+      "sha256": "68ab6feff63225f242f3d6d011a71d9b846e3ca17d5ffe19d3acb4efcf05709e"
+    },
+    {
+      "path": "assets/volumetricLightingRenderVolume.vertex-DP1WFonq.js",
+      "bytes": 545,
+      "sha256": "f58cee222a61c7e7a932e7e0eb7fd632511a5d249f35daf8454e6f50ddd104a7"
+    },
+    {
+      "path": "audio/guide-airlock.wav",
+      "bytes": 111424,
+      "sha256": "1c7738dfdfd4b66a4452d03cf827794cfe28fa49730d816f335dcd7b94ae6cd8"
+    },
+    {
+      "path": "audio/guide-cloud.wav",
+      "bytes": 203252,
+      "sha256": "019ab9d2da35b7930580d7f9f2fa72133fc1601ea111a6e2bfc6ea8c10b1d21f"
+    },
+    {
+      "path": "audio/guide-ending.wav",
+      "bytes": 84664,
+      "sha256": "a297fe75ed3fbb2563af8e3ebdbcd20abc30f7b852d33ab713f69938c1a37570"
+    },
+    {
+      "path": "audio/guide-reentry.wav",
+      "bytes": 200556,
+      "sha256": "fde9cbb42ca612f4c9f609752bec42505373ad057b254b060317d297b60d3576"
+    },
+    {
+      "path": "audio/guide-ski.wav",
+      "bytes": 167550,
+      "sha256": "e64f1a411f51b7591b6b661450ef8419ae5cef1f272ba3d25a2a2bc605553d90"
+    },
+    {
+      "path": "audio/guide-skip.wav",
+      "bytes": 195362,
+      "sha256": "f3c6ece1a56585fcc4149c73456becc98ac987ff3abb42bc76bef8648e37ab29"
+    },
+    {
+      "path": "audio/guide-tumble.wav",
+      "bytes": 170680,
+      "sha256": "4685df5b6a10be5b2c9419bee6bd20b2533e5df78a755b98441b807c17dcaef1"
+    },
+    {
+      "path": "audio/guide-wingsuit.wav",
+      "bytes": 239948,
+      "sha256": "c26c2ac2ae67f971c231851e12aaa67364a2d8d769cf007bbbf3400ede265705"
+    },
+    {
+      "path": "models/airlock.glb",
+      "bytes": 2653992,
+      "sha256": "911a2cece3aeba68428ab3eee9006ce59910b982b19425dddcc5102f842268c3"
+    },
+    {
+      "path": "models/cornice.glb",
+      "bytes": 4172,
+      "sha256": "303ebaadac0d7d8e37297adff9bc2a8cc8adfd97fda717633301bc4010104b80"
+    },
+    {
+      "path": "models/icewall.glb",
+      "bytes": 4172,
+      "sha256": "3700900c89c855e7bcf6eeb782aad78c351f8c254ba16fee99e437a8ee7ccfa8"
+    },
+    {
+      "path": "models/rock.glb",
+      "bytes": 4172,
+      "sha256": "a81083d4c91664743f4e67bc93ff4d00098389ba53ba1813d9227ada3dc3649c"
+    },
+    {
+      "path": "models/suit.glb",
+      "bytes": 1379692,
+      "sha256": "e9b6272cfd4deb4335f87b096700d49bdf663a1c388fdb9b7e4c9810438012d9"
+    },
+    {
+      "path": "ninth.html",
+      "bytes": 666,
+      "sha256": "a893d096279b03b63639a50e1aa0160ce5afbad546e970fcd281d8883e471c96"
+    },
+    {
+      "path": "terrain/everest.f32",
+      "bytes": 185724,
+      "sha256": "52acfd11146c02fba524311a882e8c3ded35ff5312a1f11105a3cad0320c1d01"
+    },
+    {
+      "path": "terrain/everest.json",
+      "bytes": 2557,
+      "sha256": "4cab19a008e4a0f2a72039836a2c69147bb49a015fa25911412683d8cb6be780"
+    },
+    {
+      "path": "textures/earth-clouds.jpg",
+      "bytes": 4228908,
+      "sha256": "419050c63fea1aaac969e782a133ddc77f773c9e704416f8361ca68a7032b194"
+    },
+    {
+      "path": "textures/earth-surface.jpg",
+      "bytes": 2308798,
+      "sha256": "4f4240673a3a1b173d61b92ca4b07bac5fd17059ea5f725ba6da5a9c5386b7ba"
+    },
+    {
+      "path": "textures/nepal-approach.jpg",
+      "bytes": 1196803,
+      "sha256": "d9e2e97c1f815159858ec64fb9cbddcd5e37ac724c64454d1ad9014f7f27ea69"
+    }
+  ]
+}

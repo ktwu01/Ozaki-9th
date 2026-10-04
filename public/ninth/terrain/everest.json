@@ -1,0 +1,87 @@
+{
+  "columns": 201,
+  "rows": 231,
+  "west": -14000,
+  "east": 14000,
+  "south": -1000,
+  "north": 22000,
+  "originLongitude": 86.925,
+  "originLatitude": 27.9,
+  "verticalDatum": "EGM2008",
+  "units": "metres",
+  "horizontalSource": "WGS84 geographic coordinates",
+  "sampling": "Nearest source cell, then bilinear interpolation in the game. Coarse distant backdrop only.",
+  "sourceResolution": "Approximately 30 m; shipped grid 140 m east-west and 100 m north-south.",
+  "source": "https://registry.opendata.aws/copernicus-dem/",
+  "termsAndAttribution": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+  "accessed": "2026-10-03",
+  "sourceTiles": [
+    {
+      "tile": "n27-e086.tif",
+      "sha256": "4dfc87a0dec44a8a037164ddade45dd24bb53187176b5a14175c265bd6d20e76",
+      "width": 3600,
+      "height": 3600,
+      "nodata": null,
+      "invalidCells": 0,
+      "minimum": 187.5,
+      "maximum": 8737.7880859375,
+      "bounds": [
+        85.99986111111112,
+        27.000138888888888,
+        86.99986111111112,
+        28.000138888888888
+      ]
+    },
+    {
+      "tile": "n27-e087.tif",
+      "sha256": "66e9fb86f48e82b4d4338a130fcc170e282814f5f454ad1f6c0de88ea2fdc6a4",
+      "width": 3600,
+      "height": 3600,
+      "nodata": null,
+      "invalidCells": 0,
+      "minimum": 172.72938537597656,
+      "maximum": 8242.9248046875,
+      "bounds": [
+        86.99986111111112,
+        27.000138888888888,
+        87.99986111111112,
+        28.000138888888888
+      ]
+    },
+    {
+      "tile": "n28-e086.tif",
+      "sha256": "c13a224161a9fb9de14ea259a9f5dfa3c9d39f975c78c53b87e497c04b3c4b9c",
+      "width": 3600,
+      "height": 3600,
+      "nodata": null,
+      "invalidCells": 0,
+      "minimum": 2564.1298828125,
+      "maximum": 8300.0517578125,
+      "bounds": [
+        85.99986111111112,
+        28.000138888888888,
+        86.99986111111112,
+        29.000138888888888
+      ]
+    },
+    {
+      "tile": "n28-e087.tif",
+      "sha256": "121a2baa9d5554ae1dda86d56d29a42a07ff75937040b37017266965aaeac6c3",
+      "width": 3600,
+      "height": 3600,
+      "nodata": null,
+      "invalidCells": 0,
+      "minimum": 3136.904541015625,
+      "maximum": 6747.33642578125,
+      "bounds": [
+        86.99986111111112,
+        28.000138888888888,
+        87.99986111111112,
+        29.000138888888888
+      ]
+    }
+  ],
+  "minimum": 4241.50146484375,
+  "maximum": 8729.9736328125,
+  "sha256": "52acfd11146c02fba524311a882e8c3ded35ff5312a1f11105a3cad0320c1d01"
+}
