@@ -1,12 +1,12 @@
-import { groundHeight } from "./terrain";
+import { groundHeight, skiLine } from "./terrain";
 import { ElevationGrid } from "./elevation";
 import { fbm, ridged } from "./noise";
 
-// One sun for terrain, sky and props: about 43 degrees up and to the
+// One sun for terrain, sky and props: about 55 degrees up and to the
 // front-right, so walls split into lit rock and blue shade while the run
 // itself stays in sunlight.
 export const sunDirection = (() => {
-  const v = [0.62, 0.68, 0.38],
+  const v = [0.4, 0.85, 0.34],
     l = Math.hypot(...v);
   return v.map((c) => c / l) as [number, number, number];
 })();
@@ -15,6 +15,15 @@ const smooth = (a: number, b: number, t: number) => {
   const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
   return x * x * (3 - 2 * x);
 };
+// Groomed snow along the playable line: the straight wingsuit valley floor,
+// then a narrower band that follows the S-turns of the ski run.
+export function runMask(x: number, z: number) {
+  const ski = smooth(4050, 4200, z),
+    d = Math.abs(x - skiLine(z)),
+    valley = 1 - smooth(105, 160, d),
+    piste = 1 - smooth(78, 94, d);
+  return (valley + (piste - valley) * ski) * smooth(5800, 5450, z) * smooth(-600, -200, z);
+}
 // Measured-terrain extent, matching public/ninth/terrain/everest.json.
 const dem = { west: -14000, east: 14000, south: -1000, north: 22000 };
 
@@ -162,7 +171,7 @@ export class LightBake {
       out[o] = Math.max(0, Math.min(1, sun));
       out[o + 2] = Math.max(0, Math.min(1, 0.5 + (around - y + 2) / 50));
       out[o + 1] = Math.max(0.25, 1 - occlusion * 1.6);
-      out[o + 3] = 1;
+      out[o + 3] = runMask(x, z);
     }
     return out;
   }

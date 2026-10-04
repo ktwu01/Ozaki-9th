@@ -21,7 +21,13 @@ export class Landscape {
       bake = new LightBake(scenery),
       h = (x: number, z: number) => scenery.height(x, z);
     // Skiable valley: 10 m cells where the player is close to the ground.
-    this.grid("valley-near", 161, 851, (c, r) => [-800 + c * 10, -1000 + r * 10], h, bake);
+    this.grid("valley-near", 161, 491, (c, r) => [-800 + c * 10, -1000 + r * 10], h, bake);
+    // The ski run needs 5 m cells to carry rollers, the bowl and serac walls;
+    // the flanking slopes share its rows so the seams have no cracks.
+    this.grid("ski-run", 121, 361, (c, r) => [-300 + c * 5, 3900 + r * 5], h, bake);
+    for (const side of [-1, 1])
+      this.grid("ski-flank", 51, 361, (c, r) => [side * (300 + c * 10), 3900 + r * 5], h, bake);
+    this.grid("valley-end", 161, 181, (c, r) => [-800 + c * 10, 5700 + r * 10], h, bake);
     this.grid("valley-far", 81, 181, (c, r) => [-800 + c * 20, 7500 + r * 80], h, bake);
     for (const side of [-1, 1])
       this.grid(

@@ -4,13 +4,13 @@ import { atmosphereGlsl } from "./atmosphere-glsl";
 const vertexSource = `precision highp float;
 attribute vec3 position,normal;attribute vec4 color;
 uniform mat4 world,worldViewProjection;
-varying vec3 p,n;varying vec3 baked;
-void main(){p=(world*vec4(position,1.)).xyz;n=normalize(mat3(world)*normal);baked=color.rgb;gl_Position=worldViewProjection*vec4(position,1.);}`;
+varying vec3 p,n;varying vec4 baked;
+void main(){p=(world*vec4(position,1.)).xyz;n=normalize(mat3(world)*normal);baked=color;gl_Position=worldViewProjection*vec4(position,1.);}`;
 
 // Snow, fluted ice and exposed strata lit by a low sun. Large forms come from
 // geometry and baked shadows; this adds metre-scale relief and material.
 const fragmentSource = `precision highp float;
-varying vec3 p,n;varying vec3 baked;uniform vec3 eye;
+varying vec3 p,n;varying vec4 baked;uniform vec3 eye;
 ${atmosphereGlsl}
 float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}
@@ -21,7 +21,10 @@ void main(){
   vec3 N0=normalize(n);
   vec3 toEye=eye-p;float dist=length(toEye);vec3 V=toEye/dist;
   vec2 q=p.xz;
-  float run=(1.-smoothstep(105.,160.,abs(p.x)))*smoothstep(5800.,5400.,p.z)*smoothstep(-600.,-200.,p.z);
+  // Alpha carries the groomed-run mask from the bake (it follows the ski line).
+  float run=max(baked.a,0.);
+  // Negative alpha marks boulders: never groomed, never serac ice.
+  float boulder=step(baked.a,-.5);
   float large=fbm(q*.0016);
   // Snow holds on gentler faces; steep DEM faces and crests shed to rock.
   float snowLine=N0.y+(baked.b-.5)*.5+(large-.5)*.22+(fbm(q*.012)-.5)*.12+clamp((p.y-5600.)*.00005,-.05,.08);
@@ -48,6 +51,16 @@ void main(){
   rock=mix(rock,vec3(.22,.18,.12),band*.2*fbm(q*.006));
   rock*=.65+.7*fbm(q*.25);
   vec3 albedo=mix(rock,snowAlbedo,snow);
+  // Serac walls beside the ski run: blue glacier ice with vertical melt
+  // streaks and pale horizontal strata where rock would otherwise show.
+  float iceZone=smoothstep(4200.,4320.,p.z)*smoothstep(5080.,4980.,p.z)*smoothstep(330.,190.,abs(p.x));
+  float ice=iceZone*smoothstep(.66,.38,N0.y)*(1.-run)*(1.-boulder);
+  if(ice>.001){
+    float streak=fbm(vec2(dot(q,vec2(-N0.z,N0.x))*.12,p.y*.02+fbm(q*.03)));
+    float strata=smoothstep(.6,.95,sin(p.y*.35+fbm(q*.04)*9.)*.5+.5)*fbm(q*.08);
+    vec3 iceAlbedo=mix(vec3(.16,.43,.58),vec3(.52,.78,.88),streak)*(.9+.25*strata);
+    albedo=mix(albedo,iceAlbedo,ice);
+  }
   float sun=baked.r,sky=baked.g;
   float ndl=max(0.,dot(N,SUN));
   vec3 skyLight=vec3(.30,.46,.80)*(.45+.35*N.y+.25*dot(N,normalize(vec3(SUN.x,0.,SUN.z))))*sky;
@@ -55,6 +68,9 @@ void main(){
   vec3 color=albedo*(SUN_COLOR*ndl*sun+skyLight+bounce);
   vec3 H=normalize(SUN+V);
   color+=SUN_COLOR*snow*sun*(.05*pow(max(0.,dot(N,H)),60.)+step(.9985,hash(floor(q*7.)+floor(V.xz*40.)))*.6*detail*ndl);
+  color+=SUN_COLOR*ice*sun*.18*pow(max(0.,dot(N,H)),40.);
+  // Light transmitted through thin ice keeps shaded seracs luminous blue.
+  color+=vec3(.05,.20,.30)*ice*sky*.35;
   color=haze(color,eye,p);
   gl_FragColor=vec4(tonemap(color),1.);
 }`;
