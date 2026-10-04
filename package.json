@@ -1,0 +1,25 @@
+{
+  "name": "the-ninth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.ninth.config.ts",
+    "dev:ninth": "vite --config vite.ninth.config.ts",
+    "build": "tsc --noEmit && vite build --config vite.ninth.config.ts",
+    "build:ninth": "npm run build",
+    "test": "tsx --test tests/*.test.ts",
+    "check:ninth": "node scripts/check-ninth.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "8.56.2",
+    "@babylonjs/loaders": "8.56.2"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "tsx": "^4.20.0",
+    "@types/node": "^22.0.0",
+    "@playwright/test": "1.63.0"
+  }
+}
