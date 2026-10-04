@@ -27,34 +27,12 @@ function geometry(
   return mesh;
 }
 
-// Camera-parented gloves, wingsuit membrane and skis for the helmet view.
+// Camera-parented gloves and wingsuit membrane for the helmet view.
 export function createGear(
   scene: Scene,
   camera: FreeCamera,
-  { white, dark, steel, orange }: Record<"white" | "dark" | "steel" | "orange", StandardMaterial>,
+  { white, dark }: Record<"white" | "dark" | "steel" | "orange", StandardMaterial>,
 ) {
-  const skis: Mesh[] = [];
-  const box = (
-    name: string,
-    w: number,
-    h: number,
-    d: number,
-    x: number,
-    y: number,
-    z: number,
-    mat: StandardMaterial,
-    parent: TransformNode,
-  ) => {
-    const m = MeshBuilder.CreateBox(
-      name,
-      { width: w, height: h, depth: d },
-      scene,
-    );
-    m.position.set(x, y, z);
-    m.material = mat;
-    m.parent = parent;
-    return m;
-  };
   const capsule = (
     name: string,
     height: number,
@@ -151,57 +129,5 @@ export function createGear(
   wings.parent = camera;
   wings.material = white;
   white.backFaceCulling = false;
-  for (const side of [-1, 1]) {
-    const ski = box(
-      "ski",
-      0.15,
-      0.06,
-      1.9,
-      side * 0.32,
-      -1.15,
-      1.9,
-      dark,
-      new TransformNode("ski-binding", scene),
-    );
-    ski.parent = camera;
-    const boot = box(
-      "ski-boot",
-      0.22,
-      0.23,
-      0.4,
-      0,
-      0.15,
-      -0.35,
-      dark,
-      new TransformNode("boot-bind", scene),
-    );
-    boot.parent = ski;
-    const clasp = box(
-      "boot-clasp",
-      0.23,
-      0.03,
-      0.06,
-      0,
-      0.25,
-      -0.3,
-      steel,
-      new TransformNode("clasp-bind", scene),
-    );
-    clasp.parent = ski;
-    const tip = box(
-      "raised-tip",
-      0.15,
-      0.06,
-      0.32,
-      0,
-      0.07,
-      0.85,
-      orange,
-      new TransformNode("tip", scene),
-    );
-    tip.parent = ski;
-    tip.rotation.x = -0.3;
-    skis.push(ski);
-  }
-  return { hands, wings, skis };
+  return { hands, wings };
 }

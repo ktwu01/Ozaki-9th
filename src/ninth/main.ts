@@ -13,6 +13,7 @@ import { Run, velocity } from "./simulation";
 import "./style.css";
 import { NinthAudio } from "./audio";
 import { viewLabel } from "./viewpoint";
+import { isLocal, valleyCeiling } from "./flight-camera";
 const canvas = document.querySelector<HTMLCanvasElement>("#scene")!;
 const engine = new Engine(canvas, true);
 // Terrain reaches the horizon; reversed depth keeps near skis stable.
@@ -197,9 +198,9 @@ engine.runRenderLoop(() => {
     lookX += (targetLookX - lookX) * (1 - Math.exp(-dt * 9));
     lookY += (targetLookY - lookY) * (1 - Math.exp(-dt * 9));
   }
-  environment.update(s, camera, lowShake, lookX, lookY, paused ? 0 : dt);
+  environment.update(s, camera, lowShake, lookX, lookY, paused ? 0 : dt, keys.has("Space"));
   scene.clearColor =
-    s.altitude < 13000
+    isLocal(s)
       ? new Color4(0.51, 0.66, 0.76, 1)
       : new Color4(0.005, 0.009, 0.018, 1);
   sound.update(s, dt, !started || paused, volume);
@@ -227,7 +228,7 @@ engine.runRenderLoop(() => {
             : s.stage === "wingsuit"
               ? "A / D · STEER    LANDING ASSIST ON"
               : s.stage === "ski"
-                ? "A / D · TURN    SPACE · SLOW DOWN"
+                ? "A / D · CARVE    W · TUCK    S / SPACE · SLOW    FOLLOW THE FLAGS"
                 : "";
   hud.style.display = started ? "" : "none";
   const canLook = ["tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
@@ -237,12 +238,12 @@ engine.runRenderLoop(() => {
     : "";
   hud.innerHTML = `ALTITUDE ${(s.altitude / 1000).toFixed(1)} KM<br>VELOCITY ${velocity(s)}<div class="guide">${guide}</div>${viewHint}`;
   const cloudVeil = document.querySelector<HTMLElement>("#cloud-veil")!;
+  // A cirrus layer at the switch to the valley scene hides the change of
+  // scale; below it the peaks stand clear above the cloud sea.
   const inCloud =
     s.stage === "cloud"
-      ? Math.max(0, 1 - Math.abs(s.altitude - 13000) / 8500)
-      : s.stage === "wingsuit"
-        ? Math.max(0, 0.18 - s.time * 0.04)
-        : 0;
+      ? Math.max(0, 1 - Math.abs(s.altitude - valleyCeiling) / 2200)
+      : 0;
   // The veil is the view from inside the cloud; outside views only get haze.
   const veil = environment.viewpoint.mode === "helmet" ? 1.7 : 0.5;
   cloudVeil.style.opacity = String(Math.min(1, inCloud * veil));

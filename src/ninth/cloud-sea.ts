@@ -10,7 +10,7 @@ export function createCloudSea(scene: Scene, parent: TransformNode) {
     scene,
   );
   layer.parent = parent;
-  layer.position.set(0, 4450, 3000);
+  layer.position.set(0, 5900, 3000);
   layer.isPickable = false;
   const material = new ShaderMaterial(
     "valley-cloud-sea",
@@ -26,8 +26,9 @@ void main(){
   vec2 q=p.xz/2600.+vec2(time*.004,0.);
   vec2 warp=vec2(fbm(q*.5),fbm(q*.5+9.2));
   float body=fbm(q+warp*1.4);
-  float clear=smoothstep(5000.,11000.,length(p.xz-vec2(0.,3000.)));
-  float density=smoothstep(.50,.66,body)*clear;
+  // The valley around the run stays open; beyond it the cloud sea fills.
+  float clear=smoothstep(3300.,6500.,length((p.xz-vec2(0.,2700.))*vec2(1.6,.8)));
+  float density=smoothstep(.38,.56,body)*clear;
   if(density<.01)discard;
   // Puffy tops: brighter where the density field rises toward the sun.
   float lit=clamp(.55+(fbm(q+warp*1.4+vec2(.02,.015))-body)*-18.,.25,1.);
@@ -51,8 +52,10 @@ void main(){
   });
   layer.material = material;
   return {
-    update(dt: number) {
+    /** `height` lets the layer sink as the diver drops into the valley. */
+    update(dt: number, height = 5900) {
       time += dt;
+      layer.position.y = height;
     },
   };
 }
