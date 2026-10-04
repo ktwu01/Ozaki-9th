@@ -59,7 +59,7 @@ export class SnowEffects {
     this.powder.parent = parent;
     const snow = new StandardMaterial("powder", scene);
     snow.diffuseColor = new Color3(0.85, 0.92, 0.98);
-    snow.alpha = 0.4;
+    snow.alpha = 0.22;
     this.powder.material = snow;
     this.powder.thinInstanceSetBuffer("matrix", this.matrices, 16, false);
   }
@@ -96,6 +96,10 @@ export class SnowEffects {
           this.positions[index + 1] = groundHeight(x, z) + 0.025;
           this.positions[index + 2] = z;
         }
+      // Park unused slots on the first point so they draw nothing.
+      if (this.count === 0)
+        for (let slot = 4; slot < 512 * 4; slot++)
+          this.positions.copyWithin(slot * 3, (slot % 4) * 3, (slot % 4) * 3 + 3);
       this.count++;
       this.lastX = s.x;
       this.lastZ = s.z;
@@ -121,7 +125,7 @@ export class SnowEffects {
       p.y += dt * 0.8;
       const offset = n * 16;
       this.matrices.fill(0, offset, offset + 16);
-      const scale = p.life * 2;
+      const scale = p.life * 1.1;
       this.matrices[offset] =
         this.matrices[offset + 5] =
         this.matrices[offset + 10] =
