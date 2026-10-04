@@ -12,11 +12,14 @@ The airlock includes panel hardware, structural ribs, conduits, grab rails, ligh
 
 Earth uses NASA land/ocean and cloud composites, a higher-resolution regional approach texture, and a ray-integrated atmospheric layer. Camera-to-Earth distance changes with altitude; the surface view moves toward Nepal. Cloud cover obscures the switch to the local mountain coordinate system. Reentry uses a translucent turbulent edge glow rather than separate rectangular strips.
 
-The mountain backdrop uses resampled Copernicus DEM. The playable snow valley and nearby cliff formations share continuous terrain geometry. Snow and exposed rock are shaded by surface slope and procedural detail, with distance haze. The sky has a vertical color gradient. Gloves have separate fingers and a wrist seal; skis have raised tips, boots and clasps.
+The mountains use the resampled Copernicus DEM with Everest directly down the run: the playable valley ends at about z = 5.7 km and the real massif closes it instead of a trench. Ridged, domain-warped relief adds the erosion detail the 140 m grid cannot carry; the skiable corridor stays exactly on the physics surface. Per-vertex sun visibility, sky occlusion and concavity are baked from heightfields at load, so snow collects in gullies, crests shed to dark rock, and cliffs cast soft shadows. The terrain shader adds fluted ice on steep snow, strata rock, wind-scoured snow and sparkle under a side-lit sun about 43 degrees up. Sky and terrain share one aerial-perspective model, so distant ridges fade into the sky behind them. Procedural ranges continue to an 85 km horizon, with a broken cloud sea in the low valleys.
+
+During every flight stage, V cycles the camera between helmet, chase and far views. The mouse orbits the camera and the scroll wheel zooms. The far view pulls back kilometres, so the diver reads as a meteor: a white-hot core with a plasma trail during reentry and a smoke-flare trail through the cloud and wingsuit stages. Gloves have separate fingers and a wrist seal; skis have raised tips, boots and clasps.
 
 ## Verification
 
 - TypeScript and the independent production build pass.
+- 2026-10-04 terrain and camera revision: a GPU route capture (`NINTH_GPU=1 node scripts/capture-ninth.mjs`, Apple M4) reached the ending from one Jump in 225 s, with a 16.7 ms median frame and 18.5 ms p95 in every stage. Default headless runs use SwiftShader and are too slow to finish within the script's time limit.
 - 18 logic/terrain tests pass, including a full single-jump route, assisted landing, safe cloud handoff under held steering, fixed-step consistency, checkpoint restoration and terrain orientation.
 - A browser run with only the initial Jump action reached the ending without retries.
 - The revised opening, Earth, stage guidance and departure have been inspected in the browser. The final mountain and atmospheric revisions are receiving a further complete visual pass.
