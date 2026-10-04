@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "valley",
+      "kind": "procedural terrain",
+      "source": "src/ninth/terrain.ts",
+      "license": "Project authored",
+      "notes": "Authored collision corridor blended into Copernicus DEM mountain backdrop."
+    },
+    {
+      "id": "dialogue-prototype",
+      "kind": "synthesized speech",
+      "source": "macOS say: Samantha, 165 words/minute; 22050 Hz PCM WAV",
+      "license": "System voice output; replace with approved recorded dialogue before release",
+      "notes": "Eight stage-specific guidance calls. Temporary synthesized performances; approved recordings remain a release requirement."
+    },
+    {
+      "id": "sound-bed",
+      "kind": "procedural audio",
+      "source": "src/ninth/audio.ts",
+      "license": "Project authored",
+      "notes": "Eight independently filtered, reusable noise channels."
+    },
+    {
+      "id": "icewall-model",
+      "path": "models/icewall.glb",
+      "kind": "GLB model",
+      "source": "scripts/build-ninth-assets.py; assets/ninth/ninth.blend",
+      "license": "Project authored",
+      "sha256": "3700900c89c855e7bcf6eeb782aad78c351f8c254ba16fee99e437a8ee7ccfa8",
+      "notes": "Authored geometry."
+    },
+    {
+      "id": "airlock-model",
+      "path": "models/airlock.glb",
+      "kind": "GLB model",
+      "source": "scripts/build-ninth-assets.py; assets/ninth/ninth.blend",
+      "license": "Project authored",
+      "sha256": "911a2cece3aeba68428ab3eee9006ce59910b982b19425dddcc5102f842268c3",
+      "notes": "Authored geometry."
+    },
+    {
+      "id": "cornice-model",
+      "path": "models/cornice.glb",
+      "kind": "GLB model",
+      "source": "scripts/build-ninth-assets.py; assets/ninth/ninth.blend",
+      "license": "Project authored",
+      "sha256": "303ebaadac0d7d8e37297adff9bc2a8cc8adfd97fda717633301bc4010104b80",
+      "notes": "Authored geometry."
+    },
+    {
+      "id": "suit-model",
+      "path": "models/suit.glb",
+      "kind": "GLB model",
+      "source": "scripts/build-ninth-assets.py; assets/ninth/ninth.blend",
+      "license": "Project authored",
+      "sha256": "e9b6272cfd4deb4335f87b096700d49bdf663a1c388fdb9b7e4c9810438012d9",
+      "notes": "Authored with Blender 4.5.14 LTS. Suit uses separate shell, helmet, wing and ski nodes."
+    },
+    {
+      "id": "rock-model",
+      "path": "models/rock.glb",
+      "kind": "GLB model",
+      "source": "scripts/build-ninth-assets.py; assets/ninth/ninth.blend",
+      "license": "Project authored",
+      "sha256": "a81083d4c91664743f4e67bc93ff4d00098389ba53ba1813d9227ada3dc3649c",
+      "notes": "Authored geometry."
+    },
+    {
+      "id": "earth-surface",
+      "path": "textures/earth-surface.jpg",
+      "kind": "Satellite composite",
+      "source": "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73751/world.topo.bathy.200407.3x5400x2700.jpg",
+      "credit": "NASA Earth Observatory, Reto St\u00f6ckli (NASA/GSFC)",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "4f4240673a3a1b173d61b92ca4b07bac5fd17059ea5f725ba6da5a9c5386b7ba",
+      "notes": "Bundled locally. Cloud data converted to grayscale JPEG. Surface and cloud composites are not simultaneous observations."
+    },
+    {
+      "id": "earth-clouds",
+      "path": "textures/earth-clouds.jpg",
+      "kind": "Satellite composite",
+      "source": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_8192.tif",
+      "credit": "NASA Earth Observatory, Reto St\u00f6ckli (NASA/GSFC)",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "419050c63fea1aaac969e782a133ddc77f773c9e704416f8361ca68a7032b194",
+      "notes": "8192 by 4096 grayscale JPEG, quality 60. Satellite composite, not live weather."
+    },
+    {
+      "id": "himalayan-elevation",
+      "path": "terrain/everest.f32",
+      "source": "https://registry.opendata.aws/copernicus-dem/",
+      "terms": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "notes": "Copernicus GLO-30 elevation resampled for a distant backdrop; near-route corridor modified for gameplay. Full source tile metadata in terrain/everest.json.",
+      "sha256": "52acfd11146c02fba524311a882e8c3ded35ff5312a1f11105a3cad0320c1d01"
+    },
+    {
+      "id": "nepal-approach",
+      "path": "textures/nepal-approach.jpg",
+      "source": "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73751/world.topo.bathy.200407.3x21600x10800.jpg",
+      "credit": "NASA Earth Observatory, Reto St\u00f6ckli (NASA/GSFC)",
+      "notes": "Geographic crop: 65\u2013105 degrees east, 10\u201345 degrees north; north at the top.",
+      "sha256": "d9e2e97c1f815159858ec64fb9cbddcd5e37ac724c64454d1ad9014f7f27ea69"
+    }
+  ]
+}

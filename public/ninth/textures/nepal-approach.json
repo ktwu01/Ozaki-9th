@@ -1,0 +1,16 @@
+{
+  "source": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/2024-11-15/250m/8",
+  "date": "2024-11-15",
+  "layer": "MODIS_Terra_CorrectedReflectance_TrueColor",
+  "resolution": "250 m tile matrix",
+  "bounds": {
+    "west": 82.125,
+    "east": 93.375,
+    "north": 33.75,
+    "south": 19.125
+  },
+  "width": 5120,
+  "height": 6656,
+  "tiles": 130,
+  "sha256": "b3c02385f9fc0583e87ebeaa9385188c6ca516e68f67bf9c2439029c3467c20b"
+}
