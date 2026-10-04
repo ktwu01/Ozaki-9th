@@ -1,6 +1,12 @@
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
-const browser = await chromium.launch({ headless: true });
+// NINTH_GPU=1 uses the hardware GPU; default headless falls back to SwiftShader.
+const browser = await chromium.launch({
+  headless: true,
+  args: process.env.NINTH_GPU
+    ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"]
+    : [],
+});
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 const errors = [],
   record = [],
