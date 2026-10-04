@@ -4,7 +4,41 @@ Step out of a spacecraft, fall through the atmosphere, fly into the Himalayas an
 
 [Play The Ninth](https://koutian.is-a.dev/Ozaki-9th/) on a desktop browser with a keyboard.
 
-![Actual gameplay: descending above the Himalayas](public/ninth/social-preview.png)
+![The Ninth key art: a suited skier above the Himalayas beneath a glowing reentry trail](public/ninth/social-preview.jpg)
+
+*Key art. Gameplay screenshots below.*
+
+## Why “The Ninth”?
+
+In the 2015 film *Point Break*, **Ozaki’s Eight** are eight fictional extreme-sport trials inspired by the forces of nature. They take people into mountains, oceans and the sky, testing their limits while honoring the natural world. They are challenges, not eight people—and you do not need to know the film to play.
+
+The Ninth imagines what comes after those eight trials. In a future where SpaceX has taken travelers beyond Earth, one person steps out of a spacecraft and attempts a new challenge: return from space to the Himalayas in one uninterrupted descent.
+
+**Eight trials on Earth. A ninth beyond it.**
+
+Space tourism was only the beginning. Your journey continues through reentry, a wingsuit flight into the mountains and a ski run to the finish.
+
+## The journey in screenshots
+
+**Reentry from a distance.** A bright trail crosses Earth’s curved horizon.
+
+![Actual gameplay: a glowing meteor trail above Earth’s curved horizon](public/ninth/screenshots/meteor.png)
+
+**At the doorway — 143.2 km above Earth.** Take a breath before the jump.
+
+![The astronaut waits at the open spacecraft doorway above Earth](public/ninth/screenshots/airlock.png)
+
+**Leaving the spacecraft.** The hull falls behind as the descent begins.
+
+![The diver leaves the Starship-style spacecraft with Earth below](public/ninth/screenshots/departure.png)
+
+**The Himalayan reveal.** Snow-covered peaks stretch into the distance.
+
+![First-person gameplay above the Himalayan mountain ranges](public/ninth/screenshots/himalayas.png)
+
+**The final ski run.** Follow the flags between snow, rock and blue ice.
+
+![First-person skiing with orange-tipped skis and blue ice walls beside the run](public/ninth/screenshots/skiing.png)
 
 ## Your first descent
 

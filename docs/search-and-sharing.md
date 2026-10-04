@@ -2,7 +2,7 @@
 
 The public page is `https://koutian.is-a.dev/Ozaki-9th/`. The GitHub repository and its README remain private, so the published page carries the searchable description.
 
-The page includes an HTML title, description, canonical URL, visible game description and desktop requirements before JavaScript runs. The same description remains on the start screen. Social metadata uses an actual gameplay screenshot, not reference photography. The screenshot comes from the cloud-stage capture of the jump-and-ski revision merged in PR #7.
+The page includes an HTML title, description, canonical URL, visible game description and desktop requirements before JavaScript runs. The same description remains on the start screen. Social metadata uses the user-selected key art, labeled as key art in the README. The gameplay gallery includes the user-provided meteor screenshot plus airlock, departure, Himalayan descent and skiing captures. The lead artwork source is https://pbs.twimg.com/media/HTvWQ8iXoAAk55l?format=jpg&name=large.
 
 The title describes the game naturally: space jumping, wingsuit flight and skiing in a browser. Keep page copy useful to players rather than repeating keyword lists. Do not add invented reviews, ratings or player counts.
 
