@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build --config vite.ninth.config.ts && node scripts/prepare-site.mjs",
     "build:ninth": "npm run build",
     "test": "tsx --test tests/*.test.ts",
-    "check:ninth": "node scripts/check-ninth.mjs"
+    "check:ninth": "node scripts/check-ninth.mjs",
+    "check:ninth-prologue": "node scripts/check-ninth-prologue.mjs"
   },
   "dependencies": {
     "@babylonjs/core": "8.56.2",

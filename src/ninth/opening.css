@@ -18,7 +18,7 @@
 .cinema-controls .transport { display: flex; align-items: center; gap: 8px; }
 .cinema-progress { position: absolute; bottom: 0; left: 0; height: 2px; background: #c6e5fb; width: 100%; transform-origin: left; transform: scaleX(0); }
 .cinema-scene .opening-earth { animation: earth-drift 8s ease-out both; }
-.cinema-scene::before { background: linear-gradient(0deg, #020811e6, #03102166 60%, #02081166); }
+.cinema-scene::before { background: linear-gradient(0deg, #020811e6, #020811b3 35%, #020811b3 70%, #02081180); }
 .boarding h2 { text-transform: uppercase; font-size: clamp(25px, 4vw, 52px); }
 .boarding #play { margin-top: 32px; }
 .boarding .mode-note { font: 11px/1.6 system-ui, sans-serif; color: #c8d6e0; margin: 18px 0 0; }

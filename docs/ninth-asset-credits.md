@@ -15,3 +15,19 @@ The Nepal approach additionally uses a geographic crop of NASA’s 21600 × 1080
 The opening uses NASA astronaut photograph ISS064-E-005209, November 20, 2020, showing Earth above cloudy Western Australia: `textures/earth-horizon.jpg`. [Source and credit](https://www.nasa.gov/image-article/earths-limb-or-horizon/).
 
 The opening summarizes the fictional Ozaki trials from *Point Break* (2015). [Production notes and trial names](https://www.girl.com.au/teresa-palmer-point-break.htm).
+
+
+## Opening trial photographs
+
+The following adapted photographs are distributed under their respective linked licenses, including the share-alike terms where specified. Screen crops vary with the viewport.
+
+| Trial file | Source photograph | Author | License | Edits |
+|---|---|---|---|---|
+| emerging-force | [Whitewater at Yosemite.jpg](https://commons.wikimedia.org/wiki/File:Whitewater_at_Yosemite.jpg) | WalkingRadiance | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen. |
+| birth-of-sky | [Everest North Face toward Base Camp Tibet Luca Galuzzi 2006.jpg](https://commons.wikimedia.org/wiki/File:Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg) | Luca Galuzzi (Lucag) | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) | Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen. |
+| awakening-earth | [Golondrinas top2.jpg](https://commons.wikimedia.org/wiki/File:Golondrinas_top2.jpg) | Dave Bunnell | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen. |
+| life-of-water | [Jeff Rowley Jaws Peahi Maui Paddle In Big Wave Surfing Red Bull Jaws.jpg](https://commons.wikimedia.org/wiki/File:Jeff_Rowley_Jaws_Peahi_Maui_Paddle_In_Big_Wave_Surfing_Red_Bull_Jaws.jpg) | Shacktown123 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen. |
+| life-of-wind | [1 lauterbrunnen valley 2012.jpg](https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_2012.jpg) | chensiyuan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen. |
+| life-of-ice | [Snowboard pow.jpg](https://commons.wikimedia.org/wiki/File:Snowboard_pow.jpg) | Fusaki Iida | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen. |
+| master-of-six-lives | [Bouldering Buttermilk Boulders 06.jpg](https://commons.wikimedia.org/wiki/File:Bouldering_Buttermilk_Boulders_06.jpg) | MarkDoliner | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | Rotated 90° counterclockwise; Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen. |
+| act-of-ultimate-trust | [Salto Angel Dry Season.jpg](https://commons.wikimedia.org/wiki/File:Salto_Angel_Dry_Season.jpg) | Berrucomons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen. |

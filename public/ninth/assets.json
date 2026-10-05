@@ -72,7 +72,7 @@
       "path": "textures/earth-surface.jpg",
       "kind": "Satellite composite",
       "source": "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73751/world.topo.bathy.200407.3x5400x2700.jpg",
-      "credit": "NASA Earth Observatory, Reto St\u00f6ckli (NASA/GSFC)",
+      "credit": "NASA Earth Observatory, Reto Stöckli (NASA/GSFC)",
       "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "sha256": "4f4240673a3a1b173d61b92ca4b07bac5fd17059ea5f725ba6da5a9c5386b7ba",
       "notes": "Bundled locally. Cloud data converted to grayscale JPEG. Surface and cloud composites are not simultaneous observations."
@@ -82,7 +82,7 @@
       "path": "textures/earth-clouds.jpg",
       "kind": "Satellite composite",
       "source": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_8192.tif",
-      "credit": "NASA Earth Observatory, Reto St\u00f6ckli (NASA/GSFC)",
+      "credit": "NASA Earth Observatory, Reto Stöckli (NASA/GSFC)",
       "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "sha256": "419050c63fea1aaac969e782a133ddc77f773c9e704416f8361ca68a7032b194",
       "notes": "8192 by 4096 grayscale JPEG, quality 60. Satellite composite, not live weather."
@@ -99,9 +99,97 @@
       "id": "nepal-approach",
       "path": "textures/nepal-approach.jpg",
       "source": "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73751/world.topo.bathy.200407.3x21600x10800.jpg",
-      "credit": "NASA Earth Observatory, Reto St\u00f6ckli (NASA/GSFC)",
-      "notes": "Geographic crop: 65\u2013105 degrees east, 10\u201345 degrees north; north at the top.",
+      "credit": "NASA Earth Observatory, Reto Stöckli (NASA/GSFC)",
+      "notes": "Geographic crop: 65–105 degrees east, 10–45 degrees north; north at the top.",
       "sha256": "d9e2e97c1f815159858ec64fb9cbddcd5e37ac724c64454d1ad9014f7f27ea69"
+    },
+    {
+      "id": "emerging-force",
+      "path": "textures/trials/emerging-force.jpg",
+      "kind": "Opening photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Whitewater_at_Yosemite.jpg",
+      "credit": "WalkingRadiance",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "5b6cb106f5fb6366baf9f2d2aaf805bd85c3f2d66b1069c8df33d1ddf16cd4ca",
+      "notes": "Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen."
+    },
+    {
+      "id": "birth-of-sky",
+      "path": "textures/trials/birth-of-sky.jpg",
+      "kind": "Opening photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006.jpg",
+      "credit": "Luca Galuzzi (Lucag)",
+      "license": "CC BY-SA 2.5",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.5",
+      "sha256": "c3bacdeac63444bbcff15a3cdd431ee811c98250215a051c56ecec878e1e6baa",
+      "notes": "Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen."
+    },
+    {
+      "id": "awakening-earth",
+      "path": "textures/trials/awakening-earth.jpg",
+      "kind": "Opening photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Golondrinas_top2.jpg",
+      "credit": "Dave Bunnell",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "cb85bc11dbf02e54b684231c8e18292ea4172bc91fc1c06ef59657237a091f1e",
+      "notes": "Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen."
+    },
+    {
+      "id": "life-of-water",
+      "path": "textures/trials/life-of-water.jpg",
+      "kind": "Opening photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeff_Rowley_Jaws_Peahi_Maui_Paddle_In_Big_Wave_Surfing_Red_Bull_Jaws.jpg",
+      "credit": "Shacktown123",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha256": "89dc4fca1d3da2a36b44397773c86c380b4915a2b24314292d9b44f68ba9abf9",
+      "notes": "Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen."
+    },
+    {
+      "id": "life-of-wind",
+      "path": "textures/trials/life-of-wind.jpg",
+      "kind": "Opening photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_2012.jpg",
+      "credit": "chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "6af5d59986f70be73f6d031f8455f22e32689fb9e69a94b5945e859a46b44adf",
+      "notes": "Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen."
+    },
+    {
+      "id": "life-of-ice",
+      "path": "textures/trials/life-of-ice.jpg",
+      "kind": "Opening photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Snowboard_pow.jpg",
+      "credit": "Fusaki Iida",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "3e7517e6c7c54a59dd37ab2f0bcf34393e4511431ff36710d0dc3cf6c787666a",
+      "notes": "Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen."
+    },
+    {
+      "id": "master-of-six-lives",
+      "path": "textures/trials/master-of-six-lives.jpg",
+      "kind": "Opening photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Bouldering_Buttermilk_Boulders_06.jpg",
+      "credit": "MarkDoliner",
+      "license": "CC BY-SA 2.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sha256": "38fd10b85e157b3341eede4dd9455f5fd26580cd0b928a75a9cda63630621e2c",
+      "notes": "Rotated 90° counterclockwise; Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen."
+    },
+    {
+      "id": "act-of-ultimate-trust",
+      "path": "textures/trials/act-of-ultimate-trust.jpg",
+      "kind": "Opening photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Salto_Angel_Dry_Season.jpg",
+      "credit": "Berrucomons",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "95b71e0330fc7acb141782bbe97e15bb341929e98b162602d4d3ddc3d713ed94",
+      "notes": "Resized to at most 1280 pixels on the longest edge; recompressed as optimized JPEG; metadata removed. Display cropped to fit the screen."
     }
   ]
 }
