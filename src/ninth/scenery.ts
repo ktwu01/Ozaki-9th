@@ -2,11 +2,10 @@ import { groundHeight, skiLine } from "./terrain";
 import { ElevationGrid } from "./elevation";
 import { fbm, ridged } from "./noise";
 
-// One sun for terrain, sky and props: about 55 degrees up and to the
-// front-right, so walls split into lit rock and blue shade while the run
-// itself stays in sunlight.
+// A low western sun lights the summits while neighbouring ranges shade
+// the valleys. Terrain, sky and props share this direction.
 export const sunDirection = (() => {
-  const v = [0.4, 0.85, 0.34],
+  const v = [0.84, 0.18, 0.51],
     l = Math.hypot(...v);
   return v.map((c) => c / l) as [number, number, number];
 })();
@@ -62,16 +61,23 @@ export class Scenery {
     const cx = Math.max(dem.west, Math.min(dem.east, x)),
       cz = Math.max(dem.south, Math.min(dem.north, z)),
       outside = Math.hypot(x - cx, z - cz);
-    const warp = fbm(x / 18000, z / 18000, 2) * 2;
-    const peaks =
-      2500 +
-      Math.pow(ridged(x / 6500 + warp, z / 6500 - warp, 6), 1.25) * 7000 +
-      ridged(x / 1800, z / 1800, 3) * 420;
-    // Clamped DEM edge values would extrude into straight plateaus; give the
-    // margin its own relief and hand over to the procedural ranges quickly.
-    const edge = this.base(cx, cz) + this.relief(x, z) * 1.4;
+    // Oblique, meandering spines share saddles rather than forming isolated
+    // noise cones. Along-spine modulation gives each range a different skyline.
+    const along = x + z * 0.38;
+    const across = z - x * 0.38;
+    const bend = (fbm(along / 24000, across / 32000, 3) - 0.4) * 9000;
+    const spine = Math.pow(
+      1 - Math.abs(Math.sin((across + bend) / 5100)),
+      1.35,
+    );
+    const summits = fbm(along / 6200, across / 19000, 4);
+    const teeth = ridged(along / 1500, across / 2400, 3);
+    const foothills = ridged(x / 3100, z / 4200, 4);
+    const peaks = 2700 + spine * (2400 + summits * 3800 + teeth * 1800) + foothills * 1200;
+    const edge = this.base(cx, cz) + this.relief(cx, cz);
     const r = Math.hypot(x, z - 3000);
-    return edge + (peaks - edge) * smooth(0, 2600, outside) - (r * r) / 12742000;
+    const blend = smooth(0, 4200, outside);
+    return edge + (peaks - (r * r) / 12742000 - edge) * blend;
   }
 
   height(x: number, z: number) {
@@ -130,7 +136,7 @@ export class LightBake {
     const h = (x: number, z: number) => scenery.height(x, z);
     this.fine = new Field(-2400, -1200, 4800, 20, 520, h);
     this.mid = new Field(-14000, -1000, 28000, 40, 576, h);
-    this.coarse = new Field(-60000, -50000, 120000, 150, 801, h);
+    this.coarse = new Field(-180000, -177000, 360000, 450, 801, h);
   }
   private sample(x: number, z: number) {
     if (this.fine.contains(x, z)) return this.fine.sample(x, z);

@@ -37,7 +37,7 @@ test("cloud handoff preserves position speed and direction", () => {
   const s = {
     ...fresh(),
     stage: "cloud" as const,
-    time: 29.999,
+    time: 41.999,
     altitude: 6100,
     speed: 60,
     heat: 0,

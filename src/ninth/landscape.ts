@@ -38,19 +38,23 @@ export class Landscape {
         h,
         bake,
       );
-    // Polar ring centred on the run, with geometric radial spacing.
+    // Overlap the measured tile and cover the approach behind it. The outer
+    // edge stays beyond the far clip even from the far-camera view.
     this.grid(
       "distant-ranges",
-      513,
-      150,
+      769,
+      220,
       (c, r) => {
-        const a = (c / 512) * Math.PI * 2,
-          radius = 9000 * Math.pow(85000 / 9000, r / 149);
+        const a = (c / 768) * Math.PI * 2,
+          radius = 1000 * Math.pow(180000 / 1000, r / 219);
         return [Math.cos(a) * radius, 3000 + Math.sin(a) * radius];
       },
       (x, z) => {
-        const inside = x > -14000 && x < 14000 && z > -1000 && z < 22000;
-        return inside ? h(x, z) - 120 : scenery.horizon(x, z);
+        const inset = Math.max(0, Math.min(x + 14000, 14000 - x, z + 1000, 22000 - z));
+        // Bury overlapping coarse triangles, tapering to the same height at
+        // the measured tile boundary so the overlap cannot form a cliff.
+        const t = Math.min(1, inset / 800);
+        return h(x, z) - 120 * t * t * (3 - 2 * t);
       },
       bake,
     );

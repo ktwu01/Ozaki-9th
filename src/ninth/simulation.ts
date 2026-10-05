@@ -40,6 +40,8 @@ export interface State {
   impact: number;
   reason: string;
 }
+export const cloudDuration = 42;
+
 export const fresh = (): State => ({
   stage: "black",
   time: 0,
@@ -154,12 +156,12 @@ export function step(s: State, i: Input, dt: number) {
   if (s.stage === "cloud") {
     // Fast through the stratosphere to 15 km, then a long, slow approach so
     // the peaks have time to rise out of the cloud sea.
-    const [floor, until] = s.time < 12 ? [15000, 12] : [6100, 30];
+    const [floor, until] = s.time < 12 ? [15000, 12] : [6100, cloudDuration];
     s.altitude -=
       Math.max(0, (s.altitude - floor) / Math.max(dt, until - s.time + dt)) * dt;
     s.speed = Math.max(60, s.speed - 90 * dt);
     s.heat = Math.max(0, s.heat - 0.06 * dt);
-    if (s.time >= 30 && s.speed <= 67 && s.heat < 0.2) {
+    if (s.time >= cloudDuration && s.speed <= 67 && s.heat < 0.2) {
       enter(s, "wingsuit");
     }
     return;
