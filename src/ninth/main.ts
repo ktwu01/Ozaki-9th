@@ -318,6 +318,19 @@ engine.runRenderLoop(() => {
       : s.time < 12
         ? '<div><p>The Ozaki Eight conquered Earth.<br>The Ninth starts from space.</p></div>'
         : `<div class="ending-credits"><div class="credits-window" tabindex="0" aria-label="Credits">${credits}</div><button id="again">Play again</button></div>`;
+    const creditsWindow = overlay.querySelector<HTMLElement>(".credits-window");
+    const enableCreditScrolling = () => {
+      const roll = creditsWindow?.querySelector<HTMLElement>(".credits-roll");
+      if (!roll || roll.dataset.manual) return;
+      const offset = new DOMMatrixReadOnly(getComputedStyle(roll).transform).m42;
+      roll.dataset.manual = "true";
+      roll.style.transform = "none";
+      roll.style.marginTop = `${Math.max(0, offset)}px`;
+      creditsWindow!.scrollTop = Math.max(0, -offset);
+    };
+    creditsWindow?.addEventListener("pointerdown", enableCreditScrolling);
+    creditsWindow?.addEventListener("focusin", enableCreditScrolling);
+    creditsWindow?.addEventListener("wheel", enableCreditScrolling, { passive: true });
     document.querySelector("#again")?.addEventListener("click", () => {
       run.restart();
       sound.reset();
@@ -326,8 +339,8 @@ engine.runRenderLoop(() => {
     });
   }
   const creditRoll = overlay.querySelector<HTMLElement>(".credits-roll");
-  if (creditRoll) {
-    const distance = creditRoll.parentElement!.clientHeight + creditRoll.scrollHeight;
+  if (creditRoll && !creditRoll.dataset.manual) {
+    const distance = creditRoll.scrollHeight;
     const progress = Math.min(1, Math.max(0, (s.time - 12) / 48));
     creditRoll.style.transform = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "none"

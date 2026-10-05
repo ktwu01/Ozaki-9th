@@ -177,9 +177,6 @@ select {
 .credits-roll a {
   color: #cce8ff;
 }
-.credits-window:focus-within .credits-roll {
-  transform: none !important;
-}
 @media (prefers-reduced-motion: reduce) {
   .credits-roll {
     transform: none !important;
