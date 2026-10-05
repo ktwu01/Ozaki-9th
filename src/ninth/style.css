@@ -142,32 +142,6 @@ select {
   background: radial-gradient(ellipse at 40% 50%, #e9f2f7, #bdceda);
   opacity: 0;
 }
-.start-screen .eyebrow {
-  font: 10px monospace;
-  letter-spacing: 4px;
-  color: #9aadb8;
-  margin: 0 auto 28px;
-}
-.start-screen h1 {
-  font: clamp(42px, 7vw, 90px) Georgia;
-  letter-spacing: 0.18em;
-  margin: 0 0 18px;
-}
-.start-screen .tagline {
-  font: 16px Georgia;
-  color: #a9b6bd;
-  margin: 0 auto 52px;
-}
-.start-screen button {
-  display: block;
-  min-width: 220px;
-  margin: 12px auto;
-}
-.start-screen .quiet {
-  border: 0;
-  color: #8b9aa4;
-  font-size: 11px;
-}
 #caption {
   font:
     16px/1.6 system-ui,

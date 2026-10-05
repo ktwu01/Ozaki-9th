@@ -10,7 +10,9 @@ await mkdir("output/playwright/ninth", { recursive: true });
 await page.goto(
   `${process.env.NINTH_URL ?? "http://127.0.0.1:5174"}/ninth.html`,
 );
-await page.getByRole("button", { name: "Begin descent", exact: true }).click();
+await page.getByRole("button", { name: "Start", exact: true }).click();
+await page.getByRole("button", { name: "Skip intro", exact: true }).click();
+await page.getByRole("button", { name: "Enter the airlock", exact: true }).click();
 await page.waitForFunction(
   () => window.ninthTelemetry.state.elapsed > 0,
   null,
@@ -59,16 +61,20 @@ await recovery.route("**/textures/earth-surface.jpg", (route) =>
 await recovery.goto(
   `${process.env.NINTH_URL ?? "http://127.0.0.1:5174"}/ninth.html`,
 );
+await recovery.getByRole("button", { name: "Start", exact: true }).click();
+await recovery.getByRole("button", { name: "Skip intro", exact: true }).click();
 await recovery
-  .getByRole("button", { name: "Begin descent", exact: true })
+  .getByRole("button", { name: "Enter the airlock", exact: true })
   .click();
 await recovery
   .getByText("Could not load the flight.", { exact: true })
   .waitFor();
 missing = false;
 await recovery.getByRole("button", { name: "Retry", exact: true }).click();
+await recovery.getByRole("button", { name: "Start", exact: true }).click();
+await recovery.getByRole("button", { name: "Skip intro", exact: true }).click();
 await recovery
-  .getByRole("button", { name: "Begin descent", exact: true })
+  .getByRole("button", { name: "Enter the airlock", exact: true })
   .click();
 await recovery.waitForFunction(() => window.ninthTelemetry.state.elapsed > 0);
 await recovery.close();

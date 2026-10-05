@@ -11,3 +11,7 @@ The suit, airlock, wing panels, skis, props, atmospheric scattering and sound be
 The eight guidance calls currently use temporary macOS synthesized voices; approved recordings remain a release requirement. Asset source URLs and hashes are listed in `public/ninth/assets.json`.
 
 The Nepal approach additionally uses a geographic crop of NASA’s 21600 × 10800 July 2004 surface map: 65–105° E, 10–45° N. It supplies finer land detail as the orbital camera descends.
+
+The opening uses NASA astronaut photograph ISS064-E-005209, November 20, 2020, showing Earth above cloudy Western Australia: `textures/earth-horizon.jpg`. [Source and credit](https://www.nasa.gov/image-article/earths-limb-or-horizon/).
+
+The opening summarizes the fictional Ozaki trials from *Point Break* (2015). [Production notes and trial names](https://www.girl.com.au/teresa-palmer-point-break.htm).
