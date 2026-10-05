@@ -1,6 +1,7 @@
 import { Mesh, Scene, ShaderMaterial, TransformNode, VertexData } from "@babylonjs/core";
 import { ElevationGrid } from "./elevation";
 import { LightBake, Scenery } from "./scenery";
+import { panoramaBoundary, panoramaPoint, panoramaRows } from "./panorama";
 import { mountainMaterial } from "./mountain-material";
 
 // Builds every terrain surface after the DEM loads: the run, the measured
@@ -28,7 +29,7 @@ export class Landscape {
     for (const side of [-1, 1])
       this.grid("ski-flank", 51, 361, (c, r) => [side * (300 + c * 10), 3900 + r * 5], h, bake);
     this.grid("valley-end", 161, 181, (c, r) => [-800 + c * 10, 5700 + r * 10], h, bake);
-    this.grid("valley-far", 81, 181, (c, r) => [-800 + c * 20, 7500 + r * 80], h, bake);
+    this.grid("valley-far", 81, 181, (c, r) => [-800 + c * 20, 7500 + r * 14500 / 180], h, bake);
     for (const side of [-1, 1])
       this.grid(
         "khumbu-ridges",
@@ -38,24 +39,13 @@ export class Landscape {
         h,
         bake,
       );
-    // Overlap the measured tile and cover the approach behind it. The outer
-    // edge stays beyond the far clip even from the far-camera view.
+    // The outer edge stays beyond the far clip in every local camera view.
     this.grid(
       "distant-ranges",
-      769,
-      220,
-      (c, r) => {
-        const a = (c / 768) * Math.PI * 2,
-          radius = 1000 * Math.pow(180000 / 1000, r / 219);
-        return [Math.cos(a) * radius, 3000 + Math.sin(a) * radius];
-      },
-      (x, z) => {
-        const inset = Math.max(0, Math.min(x + 14000, 14000 - x, z + 1000, 22000 - z));
-        // Bury overlapping coarse triangles, tapering to the same height at
-        // the measured tile boundary so the overlap cannot form a cliff.
-        const t = Math.min(1, inset / 800);
-        return h(x, z) - 120 * t * t * (3 - 2 * t);
-      },
+      panoramaBoundary.length,
+      panoramaRows,
+      panoramaPoint,
+      h,
       bake,
     );
   }
