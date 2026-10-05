@@ -242,6 +242,10 @@ engine.runRenderLoop(() => {
     lookY += (targetLookY - lookY) * (1 - Math.exp(-dt * 9));
   }
   environment.update(s, camera, lowShake, lookX, lookY, paused ? 0 : dt, keys.has("Space"));
+  const arrival = !started && prologue?.boarding === true;
+  if (arrival) environment.showArrival(
+    camera, dt, lowShake || matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   scene.clearColor =
     isLocal(s)
       ? new Color4(0.51, 0.66, 0.76, 1)
@@ -296,7 +300,7 @@ engine.runRenderLoop(() => {
         ? sound.subtitle
         : "";
   canvas.style.opacity =
-    s.stage === "black" || s.stage === "ending" ? "0" : "1";
+    !arrival && (s.stage === "black" || s.stage === "ending") ? "0" : "1";
   if (s.stage === "failed" && !paused && !document.querySelector("#retry")) {
     overlay.innerHTML = `<div><p>${s.reason}</p><button id="retry">↻ Retry</button><button id="again">Restart</button></div>`;
     document.querySelector<HTMLButtonElement>("#retry")!.onclick = () => {

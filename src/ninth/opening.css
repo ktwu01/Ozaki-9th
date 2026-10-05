@@ -33,3 +33,8 @@ button:focus-visible { outline: 2px solid #b5e4ff; outline-offset: 5px; }
   .cinema-controls button { padding: 10px 6px; font-size: 11px; }
   .cinema-content { padding-left: 25px; padding-right: 25px; }
 }
+
+#overlay:has(.starship-arrival) { background: transparent; }
+.starship-arrival::before { background: linear-gradient(0deg, #020811ed, #02081166 35%, transparent 65%); }
+.starship-arrival .boarding { justify-content: flex-end; padding-bottom: 8vh; }
+.starship-arrival .boarding h2 { max-width: 850px; }
