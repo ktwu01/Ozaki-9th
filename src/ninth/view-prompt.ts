@@ -1,20 +1,31 @@
 export class ViewPrompt {
-  private shown = false;
-  private remaining = 0;
+  private activeSeconds = 0;
+  private used = false;
+  private fadeSeconds = 0;
   private lastElapsed = 0;
+
+  get prominent(): boolean {
+    return this.activeSeconds < 8;
+  }
+
+  get fading(): boolean {
+    return this.used;
+  }
+
+  acknowledge(): void {
+    this.used = true;
+  }
 
   update(canLook: boolean, elapsed: number, dt: number, paused: boolean): boolean {
     if (elapsed < this.lastElapsed) {
-      this.shown = false;
-      this.remaining = 0;
+      this.activeSeconds = 0;
+      this.used = false;
+      this.fadeSeconds = 0;
     }
     this.lastElapsed = elapsed;
-    if (paused) return false;
-    this.remaining = Math.max(0, this.remaining - dt);
-    if (canLook && !this.shown) {
-      this.shown = true;
-      this.remaining = 3;
-    }
-    return canLook && this.remaining > 0;
+    if (paused || !canLook) return false;
+    this.activeSeconds += dt;
+    if (this.used) this.fadeSeconds += dt;
+    return !this.used || this.fadeSeconds < 1;
   }
 }

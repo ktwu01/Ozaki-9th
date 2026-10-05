@@ -189,8 +189,10 @@ window.addEventListener("keydown", (e) => {
   }
   if (e.code === "Space" && started && !paused && run.state.stage === "airlock")
     jumpRequested = true;
-  if (e.code === "KeyV" && started && !paused && !e.repeat)
+  if (e.code === "KeyV" && started && !paused && !e.repeat) {
     environment.viewpoint.cycle();
+    viewPrompt.acknowledge();
+  }
   keys.add(e.code);
 });
 window.addEventListener("keyup", (e) => keys.delete(e.code));
@@ -281,7 +283,8 @@ engine.runRenderLoop(() => {
   const canLook = ["tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
   const showViewPrompt = viewPrompt.update(canLook && started, s.elapsed, dt, paused);
   viewNotice.hidden = !showViewPrompt;
-  hud.classList.toggle("with-view-notice", showViewPrompt);
+  viewNotice.classList.toggle("compact", !viewPrompt.prominent);
+  viewNotice.classList.toggle("fading", viewPrompt.fading);
   hud.innerHTML = `ALTITUDE ${(s.altitude / 1000).toFixed(1)} KM<br>VELOCITY ${velocity(s)}<div class="guide">${guide}</div>`;
   const cloudVeil = document.querySelector<HTMLElement>("#cloud-veil")!;
   // A cirrus layer at the switch to the valley scene hides the change of
