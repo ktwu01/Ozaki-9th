@@ -64,10 +64,6 @@ p {
   line-height: 1.8;
   max-width: 560px;
 }
-#hud .view {
-  margin-top: 8px;
-  color: #8fb3c9;
-}
 #hud .guide {
   margin-top: 20px;
   color: #bdd8e9;
@@ -206,4 +202,20 @@ select {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+#view-notice {
+  position: absolute;
+  left: 5vw;
+  top: 6vh;
+  max-width: 90vw;
+  padding: 14px 18px;
+  border: 1px solid #bdd8e9;
+  border-radius: 6px;
+  background: #07111aeb;
+  color: #fff;
+  font: 600 clamp(16px, 2vw, 22px)/1.4 system-ui, sans-serif;
+  pointer-events: none;
+}
+#hud.with-view-notice {
+  top: calc(6vh + 85px);
 }

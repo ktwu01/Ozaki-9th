@@ -50,9 +50,10 @@ try {
       await page.locator('#previous').click();
       await checkPhoto(assets[7].path);
       await page.waitForTimeout(3100);
-      assert.equal(await page.locator('.scene-count').textContent(), '9 / 10');
+      assert.equal(await page.locator('.cinema-content h2').textContent(), 'Act of Ultimate Trust');
+      assert.equal(await page.locator('.scene-count, #title-back').count(), 0);
       await page.locator('#pause-intro').click();
-      await page.waitForFunction(() => document.querySelector('.scene-count')?.textContent === '10 / 10');
+      await page.waitForFunction(() => document.querySelector('.cinema-content h2')?.textContent === 'Your ninth starts from space.');
       await page.locator('#pause-intro').click();
       await page.locator('#skip').click();
       await checkPhoto('textures/earth-horizon.jpg');

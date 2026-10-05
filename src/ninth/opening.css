@@ -11,18 +11,17 @@
 .cinema-content .eyebrow { font: 11px/1.5 monospace; letter-spacing: .25em; text-transform: uppercase; margin: 0 0 20px; color: #c2d7e7; }
 .cinema-content h2 { font: clamp(30px, 5vw, 70px)/1.15 Georgia, serif; max-width: 850px; margin: 0 0 20px; }
 .cinema-content .scene-line { font: clamp(16px, 2vw, 24px)/1.5 system-ui, sans-serif; max-width: 620px; margin: 0; }
-.cinema-content .scene-note { font: 11px/1.5 monospace; color: #b7c8d5; margin: 24px 0 0; }
 .cinema-controls { position: absolute; bottom: 24px; left: 4vw; right: 4vw; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .cinema-controls button { margin: 0; padding: 12px; }
-.cinema-controls .scene-count { font: 10px monospace; color: #b7c8d5; }
 .cinema-controls .transport { display: flex; align-items: center; gap: 8px; }
 .cinema-progress { position: absolute; bottom: 0; left: 0; height: 2px; background: #c6e5fb; width: 100%; transform-origin: left; transform: scaleX(0); }
 .cinema-scene .opening-earth { animation: earth-drift 8s ease-out both; }
 .cinema-scene::before { background: linear-gradient(0deg, #020811e6, #020811b3 35%, #020811b3 70%, #02081180); }
 .boarding h2 { text-transform: uppercase; font-size: clamp(25px, 4vw, 52px); }
 .boarding #play { margin-top: 32px; }
-.boarding .mode-note { font: 11px/1.6 system-ui, sans-serif; color: #c8d6e0; margin: 18px 0 0; }
 button:focus-visible { outline: 2px solid #b5e4ff; outline-offset: 5px; }
+.source-credits { color: #d6e2eb; text-align: center; }
+.source-credits summary { cursor: pointer; padding: 12px; }
 .start-screen button:disabled { cursor: wait; opacity: .65; }
 @keyframes scene-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes earth-drift { from { transform: scale(1.03); } to { transform: scale(1.12); } }

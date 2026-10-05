@@ -1,14 +1,14 @@
 import type { State } from "./simulation";
 const guidance: Record<string, string> = {
   airlock: "Door open. Press Space when you’re ready.",
-  tumble: "Clear of the ship. Stabilizing. Flight assist is on.",
+  tumble: "Clear of the ship. Hold steady.",
   reentry:
     "Entering the atmosphere. The glow outside is heated air. Your suit is holding.",
-  skip: "Nepal is ahead. Correcting course. Flight assist will handle the turn.",
+  skip: "Our landing site is in the Himalayas. Turning toward the mountains.",
   cloud:
-    "Course set for Nepal. Slowing for descent. The mountains are below the clouds.",
+    "Mountains below. Slowing for landing.",
   wingsuit:
-    "Himalayas in sight. A / D to steer. Follow the open valley. Landing assist is on.",
+    "Himalayas in sight. A / D to steer. Follow the open valley.",
   ski: "Skis down. A / D to turn. Hold Space to slow down.",
   ending: "You’re down. Welcome to Earth.",
 };
