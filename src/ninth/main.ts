@@ -191,7 +191,6 @@ window.addEventListener("keydown", (e) => {
     jumpRequested = true;
   if (e.code === "KeyV" && started && !paused && !e.repeat) {
     environment.viewpoint.cycle();
-    viewPrompt.acknowledge();
   }
   keys.add(e.code);
 });
@@ -280,10 +279,9 @@ engine.runRenderLoop(() => {
                 ? "A / D · CARVE    W · TUCK    S / SPACE · SLOW    FOLLOW THE FLAGS"
                 : "";
   hud.style.display = started ? "" : "none";
-  const canLook = ["tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
-  const showViewPrompt = viewPrompt.update(canLook && started, s.elapsed, dt, paused);
+  const canLook = ["airlock", "tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
+  const showViewPrompt = viewPrompt.update(canLook && started ? s.stage : null, s.elapsed, dt, paused);
   viewNotice.hidden = !showViewPrompt;
-  viewNotice.classList.toggle("compact", !viewPrompt.prominent);
   viewNotice.classList.toggle("fading", viewPrompt.fading);
   hud.innerHTML = `ALTITUDE ${(s.altitude / 1000).toFixed(1)} KM<br>VELOCITY ${velocity(s)}<div class="guide">${guide}</div>`;
   const cloudVeil = document.querySelector<HTMLElement>("#cloud-veil")!;

@@ -235,16 +235,6 @@ select {
   color: #07111a;
   font: 700 30px/1 system-ui, sans-serif;
 }
-#view-notice.compact {
-  gap: 10px;
-  padding: 10px 14px;
-  font-size: 14px;
-}
-#view-notice.compact kbd {
-  width: 28px;
-  height: 28px;
-  font-size: 18px;
-}
 #view-notice.fading {
   opacity: 0;
 }
