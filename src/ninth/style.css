@@ -238,7 +238,7 @@ select {
 #view-notice.fading {
   opacity: 0;
 }
-@media (max-width: 700px) {
+@media (max-width: 1100px) {
   #view-notice {
     top: auto;
     bottom: 20vh;
