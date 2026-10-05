@@ -164,7 +164,7 @@ async function startFlight() {
 }
 
 window.addEventListener("keydown", (e) => {
-  if (started && !paused && ["Space", "ArrowUp", "ArrowDown"].includes(e.code))
+  if (started && !paused && run.state.stage !== "ending" && ["Space", "ArrowUp", "ArrowDown"].includes(e.code))
     e.preventDefault();
   if (e.code === "Escape" && started) {
     paused = !paused;
