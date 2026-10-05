@@ -107,7 +107,7 @@ When spaceflight becomes routine, what becomes extreme?
 
 ```text
 The Ozaki Eight conquered Earth.
-The Ninth is space.
+The Ninth starts from space.
 ```
 
 游戏主标题为 THE NINTH，REENTRY 保留为这一项挑战的结束标题。字卡期间没有分数、勋章或解说。结束后再显示重玩图标。

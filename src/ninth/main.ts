@@ -11,6 +11,7 @@ import {
 import { Environment } from "./environment";
 import { enter, Run, velocity } from "./simulation";
 import opening from "./opening.html?raw";
+import credits from "./credits.html?raw";
 import { Prologue } from "./prologue";
 import "./style.css";
 import "./opening.css";
@@ -302,19 +303,31 @@ engine.runRenderLoop(() => {
     caption.textContent = "";
   }
   if (
-    s.stage === "ending" &&
+    s.stage === "ending" && !paused &&
     overlay.dataset.card !== String(s.time < 6 ? 0 : s.time < 12 ? 1 : 2)
   ) {
     overlay.dataset.card = String(s.time < 6 ? 0 : s.time < 12 ? 1 : 2);
     hud.innerHTML = "";
     caption.textContent = "";
-    overlay.innerHTML = `<div>${s.time < 6 ? "<h1>REENTRY</h1><p>When spaceflight becomes routine, what becomes extreme?</p>" : "<p>The Ozaki Eight conquered Earth.<br>The Ninth is space.</p>"}${s.time > 12 ? '<button id="again">↻</button>' : ""}</div>`;
+    overlay.innerHTML = s.time < 6
+      ? '<div><h1>Congratulations!</h1><p>You completed the Ninth.<br>Welcome back to Earth.</p></div>'
+      : s.time < 12
+        ? '<div><p>The Ozaki Eight conquered Earth.<br>The Ninth starts from space.</p></div>'
+        : `<div class="ending-credits"><div class="credits-window" tabindex="0" aria-label="Credits">${credits}</div><button id="again">Play again</button></div>`;
     document.querySelector("#again")?.addEventListener("click", () => {
       run.restart();
       sound.reset();
       overlay.innerHTML = "";
       delete overlay.dataset.card;
     });
+  }
+  const creditRoll = overlay.querySelector<HTMLElement>(".credits-roll");
+  if (creditRoll) {
+    const distance = creditRoll.parentElement!.clientHeight + creditRoll.scrollHeight;
+    const progress = Math.min(1, Math.max(0, (s.time - 12) / 48));
+    creditRoll.style.transform = matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "none"
+      : `translateY(${creditRoll.parentElement!.clientHeight - progress * distance}px)`;
   }
   scene.render();
   if (started && !paused && frameSamples.length < 60000)

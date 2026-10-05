@@ -157,3 +157,31 @@ select {
 #caption:empty {
   display: none;
 }
+
+.ending-credits {
+  width: min(90vw, 680px);
+}
+.credits-window {
+  height: 65vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
+}
+.credits-roll {
+  font: 18px/1.8 Georgia, serif;
+  padding: 30px 16px;
+}
+.credits-roll p {
+  margin: 40px auto;
+}
+.credits-roll a {
+  color: #cce8ff;
+}
+.credits-window:focus-within .credits-roll {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .credits-roll {
+    transform: none !important;
+  }
+}
