@@ -20,25 +20,32 @@ Space tourism was only the beginning. Your journey continues through reentry, a 
 
 ## The journey in screenshots
 
-**Reentry from a distance.** A bright trail crosses Earth’s curved horizon.
-
-![Actual gameplay: a glowing meteor trail above Earth’s curved horizon](docs/screenshots/meteor.png)
-
-**At the doorway — 143.2 km above Earth.** Take a breath before the jump.
-
-![The astronaut waits at the open spacecraft doorway above Earth](docs/screenshots/airlock.png)
-
-**Leaving the spacecraft.** The hull falls behind as the descent begins.
-
-![The diver leaves the Starship-style spacecraft with Earth below](docs/screenshots/departure.png)
-
-**The Himalayan reveal.** Snow-covered peaks stretch into the distance.
-
-![First-person gameplay above the Himalayan mountain ranges](docs/screenshots/himalayas.png)
-
-**The final ski run.** Follow the flags between snow, rock and blue ice.
-
-![First-person skiing with orange-tipped skis and blue ice walls beside the run](docs/screenshots/skiing.png)
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/airlock.jpg" alt="At the doorway — 143.2 km above Earth" width="100%"><br><strong>At the doorway — 143.2 km above Earth.</strong> Take a breath before the jump.</td>
+    <td width="50%"><img src="docs/screenshots/departure.jpg" alt="Leaving the spacecraft" width="100%"><br><strong>Leaving the spacecraft.</strong> The hull falls behind as the descent begins.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/departure-helmet.jpg" alt="Helmet view of the spacecraft falling behind above Earth" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/meteor.jpg" alt="Reentry from a distance" width="100%"><br><strong>Reentry from a distance.</strong> A bright trail crosses Earth’s curved horizon.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/reentry-trail.jpg" alt="A glowing reentry trail above Earth" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/reentry-helmet.jpg" alt="Helmet view of bright reentry sparks above Earth" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/mountain-descent.jpg" alt="A distant view of the descent into snow-covered Himalayan peaks" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/himalayas.jpg" alt="The Himalayan reveal" width="100%"><br><strong>The Himalayan reveal.</strong> Snow-covered peaks stretch into the distance.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/wingsuit-chase.jpg" alt="The suited flyer approaching a Himalayan valley" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/skiing.jpg" alt="The suited skier descending beside blue ice walls and rocks" width="100%"><br><strong>The final ski run.</strong> Follow the flags between snow, rock and blue ice.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/skiing-chase.jpg" alt="The suited skier turning past an orange flag on a snowy slope" width="100%"><br><strong>Following the flags.</strong> Turn through the snowy valley.</td>
+    <td width="50%"></td>
+  </tr>
+</table>
 
 ## Your first descent
 
