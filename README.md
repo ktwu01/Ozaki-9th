@@ -30,16 +30,20 @@ Space tourism was only the beginning. Your journey continues through reentry, a 
     <td width="50%"><img src="docs/screenshots/himalayas.png" alt="The Himalayan reveal" width="100%"><br><strong>The Himalayan reveal.</strong> Snow-covered peaks stretch into the distance.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/skiing.png" alt="The final ski run" width="100%"><br><strong>The final ski run.</strong> Follow the flags between snow, rock and blue ice.</td>
+    <td width="50%"><img src="docs/screenshots/skiing.png" alt="The suited skier descending beside blue ice walls and rocks" width="100%"><br><strong>The final ski run.</strong> Follow the flags between snow, rock and blue ice.</td>
+    <td width="50%"><img src="docs/screenshots/skiing-chase.png" alt="The suited skier turning past an orange flag on a snowy slope" width="100%"><br><strong>Following the flags.</strong> Turn through the snowy valley.</td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/screenshots/reentry-trail.png" alt="A glowing reentry trail above Earth" width="100%"></td>
-  </tr>
-  <tr>
     <td width="50%"><img src="docs/screenshots/departure-helmet.png" alt="Helmet view of the spacecraft falling behind above Earth" width="100%"></td>
-    <td width="50%"><img src="docs/screenshots/reentry-helmet.png" alt="Helmet view of bright reentry sparks above Earth" width="100%"></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/screenshots/reentry-helmet.png" alt="Helmet view of bright reentry sparks above Earth" width="100%"></td>
     <td width="50%"><img src="docs/screenshots/mountain-descent.png" alt="A distant view of the descent into snow-covered Himalayan peaks" width="100%"></td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/screenshots/wingsuit-chase.png" alt="The suited flyer approaching a Himalayan valley" width="100%"></td>
+    <td width="50%"></td>
   </tr>
 </table>
 
