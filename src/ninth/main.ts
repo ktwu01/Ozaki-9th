@@ -314,7 +314,7 @@ engine.runRenderLoop(() => {
     hud.innerHTML = "";
     caption.textContent = "";
     overlay.innerHTML = s.time < 6
-      ? '<div><h1>Congratulations!</h1><p>You completed the Ninth.<br>Welcome back to Earth.</p></div>'
+      ? '<div class="completion"><h1>Congratulations!</h1><p>You completed the Ninth.<br>Welcome back to Earth.</p></div>'
       : s.time < 12
         ? '<div><p>The Ozaki Eight conquered Earth.<br>The Ninth starts from space.</p></div>'
         : `<div class="ending-credits"><div class="credits-window" tabindex="0" aria-label="Credits">${credits}</div><button id="again">Play again</button></div>`;
