@@ -20,8 +20,6 @@
 .boarding h2 { text-transform: uppercase; font-size: clamp(25px, 4vw, 52px); }
 .boarding #play { margin-top: 32px; }
 button:focus-visible { outline: 2px solid #b5e4ff; outline-offset: 5px; }
-.source-credits { color: #d6e2eb; text-align: center; }
-.source-credits summary { cursor: pointer; padding: 12px; }
 .start-screen button:disabled { cursor: wait; opacity: .65; }
 @keyframes scene-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes earth-drift { from { transform: scale(1.03); } to { transform: scale(1.12); } }
