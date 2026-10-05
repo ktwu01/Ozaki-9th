@@ -279,7 +279,7 @@ engine.runRenderLoop(() => {
                 ? "A / D · CARVE    W · TUCK    S / SPACE · SLOW    FOLLOW THE FLAGS"
                 : "";
   hud.style.display = started ? "" : "none";
-  const canLook = ["airlock", "tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
+  const canLook = ["tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
   const showViewPrompt = viewPrompt.update(canLook && started ? s.stage : null, s.elapsed, dt, paused);
   viewNotice.hidden = !showViewPrompt;
   viewNotice.classList.toggle("fading", viewPrompt.fading);

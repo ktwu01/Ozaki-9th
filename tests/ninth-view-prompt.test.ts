@@ -6,7 +6,7 @@ test('each flight scene gets an eight-second view hint, including reentry', () =
   const prompt = new ViewPrompt();
   assert.equal(prompt.update(null, 0, 0, false), false);
   let elapsed = 0;
-  for (const stage of ['airlock', 'tumble', 'reentry', 'skip', 'cloud', 'wingsuit', 'ski']) {
+  for (const stage of ['tumble', 'reentry', 'skip', 'cloud', 'wingsuit', 'ski']) {
     assert.equal(prompt.update(stage, elapsed, 0.1, false), true);
     assert.equal(prompt.fading, false);
     elapsed += 7;
