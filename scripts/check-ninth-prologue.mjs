@@ -57,7 +57,11 @@ try {
       await page.locator('#skip').click();
       await checkPhoto('textures/earth-horizon.jpg');
       assert.ok(await page.locator('#play').isVisible());
-      await page.locator('#title-back').click();
+      assert.equal(await page.locator('.boarding h2').textContent(), 'You are now at the Starship.');
+      assert.equal(await page.locator('#play').textContent(), 'Enter the airlock');
+      assert.equal(await page.locator('.boarding .eyebrow, .boarding .mode-note, .boarding .scene-note').count(), 0);
+      assert.equal(await page.locator('#title-back').count(), 0);
+      await page.reload();
       assert.ok(await page.locator('.title-screen').isVisible());
       await page.close();
     }

@@ -76,20 +76,20 @@ export class Prologue {
     if (this.index > 0) void this.loadImage(scenes[this.index - 1]?.image ?? earthImage);
     this.overlay.innerHTML = `<div class="start-screen cinema-scene">
       <div class="cinema-content ${boarding ? "boarding" : ""}">
-        <p class="eyebrow">${boarding ? "SpaceX · Starship" : scene.label}</p>
+        ${boarding ? "" : `<p class="eyebrow">${scene.label}</p>`}
         <h2>${boarding ? "You are now at the Starship." : scene.title}</h2>
         ${boarding
-          ? '<button id="play">Enter the airlock</button><p class="mode-note">Journey · Challenge in development</p><p class="scene-note">Desktop &amp; keyboard</p>'
+          ? '<button id="play">Enter the airlock</button>'
           : `<p class="scene-line">${scene.line}</p>`}
       </div>
       <nav class="cinema-controls" aria-label="Opening controls">
-        <button class="quiet" id="title-back">Title</button>
+        ${boarding ? "" : '<button class="quiet" id="title-back">Title</button>'}
         ${boarding ? "" : `<div class="transport"><button class="quiet" id="previous" aria-label="Previous scene">←</button><span class="scene-count">${this.index + 1} / ${scenes.length}</span><button class="quiet" id="pause-intro">${this.paused ? "Play" : "Pause"}</button><button class="quiet" id="next" aria-label="Next scene">→</button></div><button class="quiet" id="skip">Skip intro</button>`}
       </nav>
       ${boarding ? "" : '<div class="cinema-progress" aria-hidden="true"></div>'}
     </div>`;
     this.overlay.querySelector(".cinema-scene")!.prepend(this.background);
-    this.overlay.querySelector("#title-back")!.addEventListener("click", this.back);
+    this.overlay.querySelector("#title-back")?.addEventListener("click", this.back);
     this.overlay.querySelector("#play")?.addEventListener("click", this.enter);
     this.overlay.querySelector("#skip")?.addEventListener("click", () => {
       this.index = scenes.length;
