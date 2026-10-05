@@ -107,7 +107,7 @@ test("holding turn through clouds cannot spawn player facing the map edge", () =
     heading: -2,
     routeBearing: 0,
   };
-  for (let n = 0; n < 120 * 31; n++)
+  for (let n = 0; n < 120 * 43; n++)
     r.update({ pitch: 1, bank: -1, brake: false }, 1 / 120);
   assert.equal(r.state.stage, "wingsuit");
   assert.ok(Math.abs(r.state.heading - r.state.routeBearing) < 0.4);

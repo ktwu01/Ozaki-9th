@@ -6,7 +6,7 @@ import { atmosphereGlsl } from "./atmosphere-glsl";
 export function createCloudSea(scene: Scene, parent: TransformNode) {
   const layer = MeshBuilder.CreateGround(
     "valley-cloud-sea",
-    { width: 170000, height: 170000, subdivisions: 2 },
+    { width: 360000, height: 360000, subdivisions: 2 },
     scene,
   );
   layer.parent = parent;

@@ -1,6 +1,7 @@
 import { Mesh, Scene, ShaderMaterial, TransformNode, VertexData } from "@babylonjs/core";
 import { ElevationGrid } from "./elevation";
 import { LightBake, Scenery } from "./scenery";
+import { panoramaBoundary, panoramaPoint, panoramaRows } from "./panorama";
 import { mountainMaterial } from "./mountain-material";
 
 // Builds every terrain surface after the DEM loads: the run, the measured
@@ -28,7 +29,7 @@ export class Landscape {
     for (const side of [-1, 1])
       this.grid("ski-flank", 51, 361, (c, r) => [side * (300 + c * 10), 3900 + r * 5], h, bake);
     this.grid("valley-end", 161, 181, (c, r) => [-800 + c * 10, 5700 + r * 10], h, bake);
-    this.grid("valley-far", 81, 181, (c, r) => [-800 + c * 20, 7500 + r * 80], h, bake);
+    this.grid("valley-far", 81, 181, (c, r) => [-800 + c * 20, 7500 + r * 14500 / 180], h, bake);
     for (const side of [-1, 1])
       this.grid(
         "khumbu-ridges",
@@ -38,20 +39,13 @@ export class Landscape {
         h,
         bake,
       );
-    // Polar ring centred on the run, with geometric radial spacing.
+    // The outer edge stays beyond the far clip in every local camera view.
     this.grid(
       "distant-ranges",
-      513,
-      150,
-      (c, r) => {
-        const a = (c / 512) * Math.PI * 2,
-          radius = 9000 * Math.pow(85000 / 9000, r / 149);
-        return [Math.cos(a) * radius, 3000 + Math.sin(a) * radius];
-      },
-      (x, z) => {
-        const inside = x > -14000 && x < 14000 && z > -1000 && z < 22000;
-        return inside ? h(x, z) - 120 : scenery.horizon(x, z);
-      },
+      panoramaBoundary.length,
+      panoramaRows,
+      panoramaPoint,
+      h,
       bake,
     );
   }
