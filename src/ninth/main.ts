@@ -93,6 +93,7 @@ const hud = document.querySelector<HTMLDivElement>("#hud")!,
 let prologue: Prologue | undefined;
 
 function menu(settings = false) {
+  delete overlay.dataset.card;
   prologue = undefined;
   overlay.innerHTML = `<div><h1>THE NINTH</h1><p>W / S · Pitch down / pull up<br>A / D · Bank left / right<br>Space · Jump / steady / brake<br>V · Change view (helmet, chase, far)<br>Mouse · Look around · Scroll · Zoom · Esc · Pause</p><label><input id="shake" type="checkbox" ${lowShake ? "checked" : ""}> Low camera motion</label><label><input id="subs" type="checkbox" ${subtitles ? "checked" : ""}> Subtitles</label><label>Quality <select id="quality"><option value="standard">Standard</option><option value="low">Low</option></select></label><label>Volume <input id="volume" type="range" min="0" max="1" step=".05" value="${volume}"></label><button id="play">${started ? "Resume" : "▶"}</button>${started ? '<button id="restart">Restart</button>' : ""}</div>`;
   if (!started && !settings)
@@ -169,7 +170,10 @@ window.addEventListener("keydown", (e) => {
     paused = !paused;
     keys.clear();
     if (paused) menu();
-    else overlay.innerHTML = "";
+    else {
+      overlay.innerHTML = "";
+      delete overlay.dataset.card;
+    }
     return;
   }
   if (e.code === "Space" && started && !paused && run.state.stage === "airlock")
