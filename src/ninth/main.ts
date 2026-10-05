@@ -16,7 +16,7 @@ import { Prologue } from "./prologue";
 import "./style.css";
 import "./opening.css";
 import { NinthAudio } from "./audio";
-import { viewLabel } from "./viewpoint";
+import { ViewPrompt } from "./view-prompt";
 import { isLocal, valleyCeiling } from "./flight-camera";
 const canvas = document.querySelector<HTMLCanvasElement>("#scene")!;
 const engine = new Engine(canvas, true);
@@ -92,6 +92,8 @@ const hud = document.querySelector<HTMLDivElement>("#hud")!,
 
 let prologue: Prologue | undefined;
 let savedCreditPosition: { marginTop: string; scrollTop: number } | undefined;
+const viewPrompt = new ViewPrompt();
+const viewNotice = document.querySelector<HTMLElement>("#view-notice")!;
 
 function menu(settings = false) {
   const roll = overlay.querySelector<HTMLElement>(".credits-roll");
@@ -118,7 +120,7 @@ function menu(settings = false) {
     ?.addEventListener("click", () => menu(true));
   document.querySelector("#play")!.addEventListener("click", () => {
     if (started) void startFlight();
-    else prologue = new Prologue(overlay, () => void startFlight(), () => menu());
+    else prologue = new Prologue(overlay, () => void startFlight());
   });
   document.querySelector("#restart")?.addEventListener("click", () => {
     savedCreditPosition = undefined;
@@ -240,6 +242,10 @@ engine.runRenderLoop(() => {
     lookY += (targetLookY - lookY) * (1 - Math.exp(-dt * 9));
   }
   environment.update(s, camera, lowShake, lookX, lookY, paused ? 0 : dt, keys.has("Space"));
+  const arrival = !started && prologue?.boarding === true;
+  if (arrival) environment.showArrival(
+    camera, dt, lowShake || matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   scene.clearColor =
     isLocal(s)
       ? new Color4(0.51, 0.66, 0.76, 1)
@@ -263,21 +269,20 @@ engine.runRenderLoop(() => {
       : s.stage === "reentry"
         ? "ENTERING ATMOSPHERE"
         : s.stage === "skip"
-          ? "COURSE CORRECTION · FLIGHT ASSIST ON"
+          ? "TURNING TOWARD THE HIMALAYAS"
           : s.stage === "cloud"
-            ? "DESCENDING TOWARD NEPAL"
+            ? "MOUNTAINS BELOW · SLOWING FOR DESCENT"
             : s.stage === "wingsuit"
-              ? "A / D · STEER    LANDING ASSIST ON"
+              ? "A / D · STEER    FOLLOW THE VALLEY"
               : s.stage === "ski"
                 ? "A / D · CARVE    W · TUCK    S / SPACE · SLOW    FOLLOW THE FLAGS"
                 : "";
   hud.style.display = started ? "" : "none";
   const canLook = ["tumble", "reentry", "skip", "cloud", "wingsuit", "ski"].includes(s.stage);
-  const view = environment.viewpoint.mode;
-  const viewHint = canLook
-    ? `<div class="view">V · VIEW: ${viewLabel[view]}${view === "helmet" ? "" : " · SCROLL · ZOOM"}</div>`
-    : "";
-  hud.innerHTML = `ALTITUDE ${(s.altitude / 1000).toFixed(1)} KM<br>VELOCITY ${velocity(s)}<div class="guide">${guide}</div>${viewHint}`;
+  const showViewPrompt = viewPrompt.update(canLook && started, s.elapsed, dt, paused);
+  viewNotice.hidden = !showViewPrompt;
+  hud.classList.toggle("with-view-notice", showViewPrompt);
+  hud.innerHTML = `ALTITUDE ${(s.altitude / 1000).toFixed(1)} KM<br>VELOCITY ${velocity(s)}<div class="guide">${guide}</div>`;
   const cloudVeil = document.querySelector<HTMLElement>("#cloud-veil")!;
   // A cirrus layer at the switch to the valley scene hides the change of
   // scale; below it the peaks stand clear above the cloud sea.
@@ -295,7 +300,7 @@ engine.runRenderLoop(() => {
         ? sound.subtitle
         : "";
   canvas.style.opacity =
-    s.stage === "black" || s.stage === "ending" ? "0" : "1";
+    !arrival && (s.stage === "black" || s.stage === "ending") ? "0" : "1";
   if (s.stage === "failed" && !paused && !document.querySelector("#retry")) {
     overlay.innerHTML = `<div><p>${s.reason}</p><button id="retry">↻ Retry</button><button id="again">Restart</button></div>`;
     document.querySelector<HTMLButtonElement>("#retry")!.onclick = () => {

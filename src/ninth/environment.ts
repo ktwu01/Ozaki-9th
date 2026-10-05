@@ -47,6 +47,7 @@ export class Environment {
   readonly ship: TransformNode;
   readonly viewpoint: Viewpoint;
   private readiness?: Promise<void>;
+  private arrivalAngle = Math.atan2(55, 110);
   private landscape: Landscape;
   private cloudSea: ReturnType<typeof createCloudSea>;
   private warming = false;
@@ -214,6 +215,23 @@ export class Environment {
     this.placeShip(s);
     this.skiRig.update(s, brake);
     this.thirdPerson(s, camera, local, hot, lookX, lookY);
+  }
+
+  showArrival(camera: FreeCamera, dt: number, lowMotion: boolean) {
+    if (!lowMotion && !document.hidden) this.arrivalAngle += dt * 0.018;
+    this.ship.setEnabled(true);
+    this.ship.position.setAll(0);
+    this.suit.setEnabled(false);
+    this.hands.setEnabled(false);
+    this.wings.setEnabled(false);
+    const distance = Math.max(1, 1.3 / this.scene.getEngine().getAspectRatio(camera));
+    const radius = Math.hypot(55, 110) * distance;
+    camera.position.set(
+      -12 + Math.sin(this.arrivalAngle) * radius,
+      35 * distance,
+      -7 + Math.cos(this.arrivalAngle) * radius,
+    );
+    camera.setTarget(new Vector3(-12, -12, -7));
   }
 
   // Before the jump the ship sits at the origin; on the hull shot the suit
