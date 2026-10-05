@@ -91,8 +91,16 @@ const hud = document.querySelector<HTMLDivElement>("#hud")!,
   overlay = document.querySelector<HTMLDivElement>("#overlay")!;
 
 let prologue: Prologue | undefined;
+let savedCreditPosition: { marginTop: string; scrollTop: number } | undefined;
 
 function menu(settings = false) {
+  const roll = overlay.querySelector<HTMLElement>(".credits-roll");
+  if (roll?.dataset.manual) {
+    savedCreditPosition = {
+      marginTop: roll.style.marginTop,
+      scrollTop: roll.parentElement!.scrollTop,
+    };
+  }
   delete overlay.dataset.card;
   prologue = undefined;
   overlay.innerHTML = `<div><h1>THE NINTH</h1><p>W / S · Pitch down / pull up<br>A / D · Bank left / right<br>Space · Jump / steady / brake<br>V · Change view (helmet, chase, far)<br>Mouse · Look around · Scroll · Zoom · Esc · Pause</p><label><input id="shake" type="checkbox" ${lowShake ? "checked" : ""}> Low camera motion</label><label><input id="subs" type="checkbox" ${subtitles ? "checked" : ""}> Subtitles</label><label>Quality <select id="quality"><option value="standard">Standard</option><option value="low">Low</option></select></label><label>Volume <input id="volume" type="range" min="0" max="1" step=".05" value="${volume}"></label><button id="play">${started ? "Resume" : "▶"}</button>${started ? '<button id="restart">Restart</button>' : ""}</div>`;
@@ -113,6 +121,7 @@ function menu(settings = false) {
     else prologue = new Prologue(overlay, () => void startFlight(), () => menu());
   });
   document.querySelector("#restart")?.addEventListener("click", () => {
+    savedCreditPosition = undefined;
     run.restart();
     sound.reset();
     environment.viewpoint.reset();
@@ -296,6 +305,7 @@ engine.runRenderLoop(() => {
       overlay.innerHTML = "";
     };
     document.querySelector<HTMLButtonElement>("#again")!.onclick = () => {
+      savedCreditPosition = undefined;
       run.restart();
       sound.reset();
       keys.clear();
@@ -308,41 +318,60 @@ engine.runRenderLoop(() => {
   }
   if (
     s.stage === "ending" && !paused &&
-    overlay.dataset.card !== String(s.time < 6 ? 0 : 1)
+    overlay.dataset.card !== "ending"
   ) {
-    overlay.dataset.card = String(s.time < 6 ? 0 : 1);
+    overlay.dataset.card = "ending";
     hud.innerHTML = "";
     caption.textContent = "";
-    overlay.innerHTML = s.time < 6
-      ? '<div class="completion"><h1>Congratulations!</h1><p>You completed the Ninth.<br>Welcome back to Earth.</p></div>'
-      : `<div class="ending-credits"><div class="credits-window" tabindex="0" aria-label="Credits">${credits}</div><button id="again">Play again</button></div>`;
+    overlay.innerHTML = `<div class="ending-sequence"><div class="completion"><h1>Congratulations!</h1><p>You completed the Ninth.<br>Welcome back to Earth.</p></div><div class="ending-credits" style="opacity:0;pointer-events:none" inert><div class="credits-window" tabindex="0" aria-label="Credits">${credits}</div><button id="again">Play again</button></div></div>`;
     const creditsWindow = overlay.querySelector<HTMLElement>(".credits-window");
+    const restoredRoll = creditsWindow?.querySelector<HTMLElement>(".credits-roll");
+    if (restoredRoll && savedCreditPosition) {
+      restoredRoll.dataset.manual = "true";
+      restoredRoll.style.transform = "none";
+      restoredRoll.style.marginTop = savedCreditPosition.marginTop;
+      creditsWindow!.scrollTop = savedCreditPosition.scrollTop;
+    }
     const enableCreditScrolling = () => {
       const roll = creditsWindow?.querySelector<HTMLElement>(".credits-roll");
       if (!roll || roll.dataset.manual) return;
       const offset = new DOMMatrixReadOnly(getComputedStyle(roll).transform).m42;
+      const scrollTop = creditsWindow!.scrollTop;
       roll.dataset.manual = "true";
       roll.style.transform = "none";
       roll.style.marginTop = `${Math.max(0, offset)}px`;
-      creditsWindow!.scrollTop = Math.max(0, -offset);
+      creditsWindow!.scrollTop = scrollTop + Math.max(0, -offset);
     };
     creditsWindow?.addEventListener("pointerdown", enableCreditScrolling);
     creditsWindow?.addEventListener("focusin", enableCreditScrolling);
     creditsWindow?.addEventListener("wheel", enableCreditScrolling, { passive: true });
     document.querySelector("#again")?.addEventListener("click", () => {
+      savedCreditPosition = undefined;
       run.restart();
       sound.reset();
       overlay.innerHTML = "";
       delete overlay.dataset.card;
     });
   }
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const completion = overlay.querySelector<HTMLElement>(".completion");
+  const endingCredits = overlay.querySelector<HTMLElement>(".ending-credits");
+  if (completion && endingCredits) {
+    const fade = reducedMotion ? Number(s.time >= 6) : Math.min(1, Math.max(0, (s.time - 4.5) / 1.5));
+    completion.style.opacity = String(1 - fade);
+    completion.hidden = fade === 1;
+    endingCredits.style.opacity = String(fade);
+    endingCredits.style.pointerEvents = fade === 1 ? "auto" : "none";
+    endingCredits.inert = fade < 1;
+  }
   const creditRoll = overlay.querySelector<HTMLElement>(".credits-roll");
   if (creditRoll && !creditRoll.dataset.manual) {
-    const distance = creditRoll.scrollHeight;
+    const initialOffset = creditRoll.parentElement!.clientHeight * 0.25;
+    const distance = Math.max(0, initialOffset + creditRoll.scrollHeight - creditRoll.parentElement!.clientHeight);
     const progress = Math.min(1, Math.max(0, (s.time - 6) / 48));
-    creditRoll.style.transform = matchMedia("(prefers-reduced-motion: reduce)").matches
+    creditRoll.style.transform = reducedMotion
       ? "none"
-      : `translateY(${creditRoll.parentElement!.clientHeight - progress * distance}px)`;
+      : `translateY(${initialOffset - progress * distance}px)`;
   }
   scene.render();
   if (started && !paused && frameSamples.length < 60000)
