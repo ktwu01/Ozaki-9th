@@ -308,16 +308,14 @@ engine.runRenderLoop(() => {
   }
   if (
     s.stage === "ending" && !paused &&
-    overlay.dataset.card !== String(s.time < 6 ? 0 : s.time < 12 ? 1 : 2)
+    overlay.dataset.card !== String(s.time < 6 ? 0 : 1)
   ) {
-    overlay.dataset.card = String(s.time < 6 ? 0 : s.time < 12 ? 1 : 2);
+    overlay.dataset.card = String(s.time < 6 ? 0 : 1);
     hud.innerHTML = "";
     caption.textContent = "";
     overlay.innerHTML = s.time < 6
       ? '<div class="completion"><h1>Congratulations!</h1><p>You completed the Ninth.<br>Welcome back to Earth.</p></div>'
-      : s.time < 12
-        ? '<div><p>The Ozaki Eight conquered Earth.<br>The Ninth starts from space.</p></div>'
-        : `<div class="ending-credits"><div class="credits-window" tabindex="0" aria-label="Credits">${credits}</div><button id="again">Play again</button></div>`;
+      : `<div class="ending-credits"><div class="credits-window" tabindex="0" aria-label="Credits">${credits}</div><button id="again">Play again</button></div>`;
     const creditsWindow = overlay.querySelector<HTMLElement>(".credits-window");
     const enableCreditScrolling = () => {
       const roll = creditsWindow?.querySelector<HTMLElement>(".credits-roll");
@@ -341,7 +339,7 @@ engine.runRenderLoop(() => {
   const creditRoll = overlay.querySelector<HTMLElement>(".credits-roll");
   if (creditRoll && !creditRoll.dataset.manual) {
     const distance = creditRoll.scrollHeight;
-    const progress = Math.min(1, Math.max(0, (s.time - 12) / 48));
+    const progress = Math.min(1, Math.max(0, (s.time - 6) / 48));
     creditRoll.style.transform = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "none"
       : `translateY(${creditRoll.parentElement!.clientHeight - progress * distance}px)`;
